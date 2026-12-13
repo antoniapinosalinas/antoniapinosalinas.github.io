@@ -1,94 +1,111 @@
-/* Inicio: la historia animada de arriba y el recorrido con la línea de crayón. */
+/* Inicio: la historia (curva de emociones) y el recorrido con la línea de crayón. */
 
-/* ---------- historia ---------- */
-.hero { position: relative; overflow: hidden; }
+/* ---------- presentación: ocupa la pantalla completa al entrar ---------- */
+.hero {
+  position: relative; display: flex; flex-direction: column;
+  min-height: 100vh; min-height: 100svh; overflow: hidden;
+}
 .hero > * { position: relative; z-index: 1; }
 
-.controles { display: flex; justify-content: flex-end; gap: 10px; padding: 16px 60px 0; }
+.hero-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 60px 0; }
+.marca { margin: 0; font-size: 14px; letter-spacing: .05em; color: var(--gris); }
+.controles { display: flex; gap: 10px; }
 
-.escena {
-  position: relative; width: 100%; max-width: 1440px; margin: 0 auto;
-  height: calc(440px * var(--s, 1)); overflow: hidden;
-}
+.hero-anim { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.escena { position: relative; flex: 1; min-height: 170px; width: 100%; overflow: hidden; }
 .escenario {
-  position: absolute; left: 0; top: 0; width: 1440px; height: 440px;
+  position: absolute; left: 0; top: 0;
   transform-origin: 0 0;
-  transform: translateX(var(--x, 0px)) scale(var(--s, 1));
+  transform: translate(var(--x, 0px), var(--y, 0px)) scale(var(--s, 1));
 }
 .escenario > div, .escenario > svg { position: absolute; }
 .escenario img { display: block; }
-.lineas { left: 0; top: 0; overflow: visible; stroke-width: 4; }
-.ancla-puerta { width: 1px; height: 1px; }
+.lineas { left: 0; top: 0; overflow: visible; }
+.eje { font: 400 30px/1 var(--mano); fill: var(--azul); stroke: none; text-anchor: middle; }
+.rotulo { font: 400 27px/1 var(--mano); fill: var(--coral); stroke: none; text-anchor: end; }
 
-.hero-textos { text-align: center; padding: 6px 20px 0; }
+.hero-textos { text-align: center; padding: 12px 20px 0; }
 .linea { margin: 0; font-size: 15px; letter-spacing: .06em; animation: aparece .04s linear both; }
-.frase {
-  margin: 2px 0 8px; font: 400 clamp(34px, 4.6vw, 66px)/1.3 var(--mano); color: var(--azul);
-}
+.frase { margin: 0 0 6px; font: 400 clamp(34px, 4.6vw, 64px)/1.3 var(--mano); color: var(--azul); }
 
 .pie-hero {
   display: flex; justify-content: space-between; align-items: flex-end; gap: 20px;
-  padding: 34px 60px 40px;
+  padding: 22px 60px 26px;
 }
 .nombre { margin: 0; font: 500 clamp(32px, 3.9vw, 56px)/1 var(--mono); letter-spacing: -.03em; }
 .nombre span { color: var(--coral); }
 .baja { display: flex; align-items: center; gap: 10px; font-size: 15px; letter-spacing: .04em; color: var(--gris); text-decoration: none; }
 .baja:hover { color: var(--azul); }
+.baja svg { animation: rebota 1.2s steps(2, jump-none) 8.5s infinite; }
+@keyframes rebota { 0%, 100% { translate: 0 0; } 50% { translate: 0 5px; } }
 
 /* animaciones de la historia (tipo stop motion: saltos, no movimiento suave) */
 @keyframes aparece { from { opacity: 0; } }
 @keyframes muestra { from { opacity: 0; } to { opacity: 1; } }
 @keyframes se-va { to { opacity: 0; } }
-@keyframes smIn { 0% { opacity: 0; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.07) rotate(-2deg); } 100% { opacity: 1; transform: none; } }
+@keyframes smIn { 0% { opacity: 0; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.08) rotate(-2deg); } 100% { opacity: 1; transform: none; } }
 @keyframes dibuja { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes hierve { 0% { filter: url(#cr1); } 33% { filter: url(#cr2); } 66% { filter: url(#cr3); } }
-@keyframes swapA { 0% { opacity: 1; } 95% { opacity: 0; } }
-@keyframes swapB { 0% { opacity: 0; } 95% { opacity: 1; } }
-@keyframes qm { 0% { opacity: 0; } 27.5% { opacity: 1; } 45% { opacity: 0; } 60% { opacity: 1; } 82.5% { opacity: 0; } }
 @keyframes qwig { from { rotate: -9deg; } to { rotate: 9deg; } }
 @keyframes seqC { 0% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes seqO { 0% { opacity: 0; } 100% { opacity: 1; } }
 @keyframes blinkO { 0% { opacity: 1; } 92% { opacity: 0; } 96% { opacity: 1; } }
 @keyframes blinkC { 0% { opacity: 0; } 92% { opacity: 1; } 96% { opacity: 0; } }
-@keyframes hop{0.0%{translate:340px 223px}50.0%{translate:480px 211px}55.0%{translate:620px 229px}85.0%{translate:790px 213px}90.0%{translate:930px 227px}95.0%{translate:1090px 231px}}
-@keyframes penmove{0%{translate:690px 270px}20%{translate:695px 290px}40%{translate:715px 276px}60%{translate:735px 282px}80%{translate:759px 278px}100%{translate:765px 296px}}
-.hop{translate:1090px 231px}
+@keyframes penmove-ancha{0.0%{translate:697.0px 306.7px}9.52%{translate:698.6px 305.7px}14.29%{translate:725.5px 282.2px}19.05%{translate:748.9px 255.0px}23.81%{translate:771.2px 226.9px}28.57%{translate:794.6px 199.7px}33.33%{translate:821.5px 176.2px}38.1%{translate:826.6px 173.2px}52.38%{translate:888.3px 158.5px}57.14%{translate:918.9px 143.4px}61.9%{translate:947.6px 124.9px}66.67%{translate:976.2px 106.6px}71.43%{translate:1006.8px 91.5px}76.19%{translate:1010.6px 90.1px}}
+.v-ancha .pen{translate:697.0px 306.7px;animation-name:muestra,penmove-ancha,se-va}
+@keyframes mira-ancha{0.0%{translate:0px 0px}24.19%{translate:7.6px 8.4px}36.29%{translate:15.2px 6.5px}49.19%{translate:17.5px 5.4px}71.77%{translate:21.2px 2.4px}84.68%{translate:21.9px 1.0px}}
+.v-ancha .iris{animation-name:mira-ancha}
+@keyframes penmove-alta{0.0%{translate:337.6px 441.7px}9.52%{translate:338.6px 439.9px}14.29%{translate:352.6px 406.9px}19.05%{translate:363.6px 372.7px}23.81%{translate:373.7px 338.2px}28.57%{translate:384.2px 303.8px}33.33%{translate:396.8px 270.2px}38.1%{translate:399.4px 264.9px}52.38%{translate:443.0px 235.3px}57.14%{translate:459.6px 215.9px}61.9%{translate:473.1px 194.2px}66.67%{translate:486.1px 172.3px}71.43%{translate:501.2px 151.8px}76.19%{translate:498.3px 155.1px}}
+.v-alta .pen{translate:337.6px 441.7px;animation-name:muestra,penmove-alta,se-va}
+@keyframes mira-alta{0.0%{translate:0px 0px}24.19%{translate:-10.9px 7.8px}36.29%{translate:-4.6px 8.8px}49.19%{translate:0.8px 9.0px}71.77%{translate:9.8px 8.0px}84.68%{translate:18.6px 4.8px}}
+.v-alta .iris{animation-name:mira-alta}
 
 
 .hierve { animation: hierve .375s step-end infinite; }
 .sm { transform-box: fill-box; transform-origin: center; animation: smIn .25s steps(3, jump-none) both; }
-.d { stroke-dasharray: 1; stroke-dashoffset: 0; animation: dibuja linear both; animation-timing-function: steps(5, jump-start); }
-.st { animation-timing-function: steps(9, jump-start); }
+.d { stroke-dasharray: 1 2; stroke-dashoffset: 0; animation: dibuja linear both; }
 .l { animation: aparece .04s linear both; }
-.ojo { width: 170px; height: 113px; }
+.cara { width: 68px; height: 68px; }
+.vista {
+  opacity: 0;
+  animation-name: muestra, se-va; animation-duration: .04s, .04s;
+  animation-timing-function: linear, linear; animation-fill-mode: both, forwards;
+}
+.duda {
+  opacity: 0; transform-origin: 50% 90%;
+  animation: muestra .04s linear 2.35s both, se-va .04s linear 3.55s forwards, qwig .5s steps(2, end) infinite alternate;
+}
+.ojo { width: 180px; height: 110px; }
 .ec, .eo { position: absolute; inset: 0; }
 .ec { opacity: 0; animation-name: seqC, blinkC; animation-timing-function: linear, step-end; animation-fill-mode: both, none; animation-iteration-count: 1, infinite; }
 .eo { animation-name: seqO, blinkO; animation-timing-function: linear, step-end; animation-fill-mode: both, none; animation-iteration-count: 1, infinite; }
-.who { left: 0; top: 0; animation: aparece .04s linear 1.6s both; }
-.hop { position: relative; width: 120px; height: 180px; animation: hop 8s step-end both; }
-.sa { opacity: 0; animation: swapA 8s step-end both; }
-.sb { position: absolute; inset: 0; animation: swapB 8s step-end both; }
-.qm { position: absolute; left: 84px; top: -30px; overflow: visible; opacity: 0; animation: qm 8s step-end both, qwig .5s steps(2, end) infinite alternate; }
+.iris { position: absolute; left: 60px; top: 28px; width: 60px; height: 60px; animation-duration: 6.2s; animation-timing-function: step-end; animation-fill-mode: both; }
 .pen {
   left: 0; top: 0; opacity: 0; pointer-events: none;
-  animation-name: muestra, penmove, se-va; animation-duration: .04s, 1.1s, .04s;
-  animation-delay: 5.2s, 5.2s, 6.45s;
-  animation-timing-function: linear, steps(6, jump-start), linear; animation-fill-mode: both, both, forwards;
+  animation-duration: .04s, 2.1s, .04s;
+  animation-delay: 3.55s, 3.55s, 5.65s;
+  animation-timing-function: linear, step-end, linear; animation-fill-mode: both, both, forwards;
 }
 .pausado, .pausado * { animation-play-state: paused !important; }
+/* historia ancha en computador, alta en celular */
+.v-alta { display: none; }
+@media (max-width: 700px) {
+  .v-ancha { display: none; }
+  .v-alta { display: block; }
+}
 
 /* ---------- recorrido ---------- */
 .pagina { position: relative; }
 .trazo { position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; overflow: visible; }
 
-.recorrido { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 150px 40px 40px; }
+.recorrido { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 130px 40px 40px; }
 
 .parada { display: grid; grid-template-columns: 1fr 96px 1fr; align-items: center; margin-bottom: 150px; }
 .pin {
-  grid-column: 2; grid-row: 1; justify-self: center;
+  grid-column: 2; grid-row: 1; justify-self: center; align-self: start; margin-top: -1px;
   width: 20px; height: 20px; border-radius: 50%; background: var(--fondo); border: 3.5px solid var(--azul);
 }
-/* cuando la línea llega a un punto, se llena con el color de esa parada */
+/* cuando la línea llega a un punto, se llena de color */
 .pin.lleno { background: var(--c, var(--azul)); animation: smIn .25s steps(3, jump-none) both; }
 .izq > .contenido { grid-column: 1; grid-row: 1; justify-self: end; }
 .der > .contenido { grid-column: 3; grid-row: 1; justify-self: start; }
@@ -98,18 +115,22 @@
 .etiqueta { margin: 0; font-size: 14px; font-weight: 400; letter-spacing: .06em; color: var(--gris); }
 .mano { margin: 6px 0 4px; font: 400 44px/1.25 var(--mano); color: var(--azul); }
 .desc { margin: 14px 0 0; font: 400 18px/1.55 var(--texto); color: var(--tinta); }
-.titulo-proyectos { max-width: 520px; margin: 0 0 56px max(0px, calc(50% - 48px - 520px)); }
+.titulo-proyectos { max-width: 520px; margin: 0 0 96px max(0px, calc(50% - 48px - 520px)); }
 
-.card {
-  display: block; background: var(--papel); border: 1px solid var(--tinta); border-radius: 12px;
-  padding: 26px 30px 24px; color: var(--tinta); text-decoration: none;
+/* proyectos: sin tarjeta; la línea de crayón los rodea */
+.proyecto { margin-bottom: 170px; }
+.proyecto .contenido { display: block; padding: 6px 4px; color: var(--tinta); text-decoration: none; }
+.meta { margin: 0; font-size: 14px; letter-spacing: .03em; color: var(--gris); }
+.proyecto h3 { margin: 10px 0 0; font: 500 30px/1.2 var(--mono); letter-spacing: -.02em; }
+.titulo { position: relative; display: inline; }
+.subraya {
+  position: absolute; left: -4px; right: -4px; bottom: -12px; width: calc(100% + 8px); height: 14px; overflow: visible;
 }
-a.card:hover { background: color-mix(in srgb, var(--c, var(--azul)) 12%, white); }
-a.card:hover .mas { text-decoration: underline; }
-.num { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--gris); }
-.cdot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
-.card h3 { margin: 14px 0 4px; font: 500 28px/1.15 var(--mono); letter-spacing: -.02em; }
-.meta { margin: 0; font-size: 14px; color: var(--gris); }
+.subraya path { fill: none; stroke: var(--c); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1 2; }
+.js .subraya path { stroke-dashoffset: 1; }
+.js .lleno .subraya path { animation: dibuja .45s steps(6, jump-start) both; }
+a.contenido:hover h3 { color: var(--c); }
+a.contenido:hover .mas { text-decoration: underline; }
 .mas { display: inline-block; margin-top: 16px; font-size: 14px; color: var(--azul); }
 .pronto { color: var(--gris); }
 .enlaces { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 14px 0 0; padding: 0; list-style: none; font: 400 18px/1.55 var(--texto); }
@@ -125,17 +146,22 @@ a.card:hover .mas { text-decoration: underline; }
 
 /* ---------- celular ---------- */
 @media (max-width: 820px) {
-  .controles { padding: 12px 20px 0; }
-  .pie-hero { flex-direction: column; align-items: flex-start; padding: 26px 20px 30px; }
-  .recorrido { padding: 90px 20px 30px; }
+  .hero-top { padding: 12px 20px 0; }
+  .marca { font-size: 13px; white-space: nowrap; }
+  .controles .boton { height: 40px; padding: 0 12px; }
+  .controles .txt { display: none; }
+  .pie-hero { flex-direction: column; align-items: flex-start; gap: 14px; padding: 18px 20px 22px; }
+  .baja { flex-direction: row-reverse; }
+  .recorrido { padding: 80px 34px 30px 20px; }
   .parada { grid-template-columns: 44px 1fr; margin-bottom: 80px; }
+  .proyecto { margin-bottom: 96px; }
   .pin { grid-column: 1; justify-self: start; margin-left: 6px; }
   .izq > .contenido, .der > .contenido { grid-column: 2; justify-self: stretch; }
   .adorno { display: none !important; }
-  .titulo-proyectos { margin: 0 0 32px 44px; }
+  .titulo-proyectos { margin: 0 0 58px 44px; }
   .mano { font-size: 36px; }
-  .card { padding: 22px 22px 20px; }
-  .card h3 { font-size: 23px; }
+  .proyecto .contenido { padding: 4px 8px 4px 6px; }
+  .proyecto h3 { font-size: 24px; }
   .desc, .enlaces { font-size: 17px; }
   .fin { justify-content: flex-start; margin: -20px 0 20px -24px; }
   .fin img { width: 80px; height: 112px; }
@@ -146,8 +172,10 @@ a.card:hover .mas { text-decoration: underline; }
 @media (prefers-reduced-motion: reduce) {
   .controles { display: none; }
   .hero-anim, .hero-anim * { animation: none !important; }
+  .baja svg { animation: none; }
   .pin.lleno { animation: none; }
   .trazo path { stroke-dashoffset: 0 !important; }
+  .js .subraya path { stroke-dashoffset: 0; animation: none !important; }
   .js .revela { opacity: 1; }
   .js .revela.visible { animation: none; }
 }

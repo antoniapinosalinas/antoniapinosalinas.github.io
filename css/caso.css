@@ -74,7 +74,7 @@
 .hallazgo blockquote p { margin: 0 !important; font: 400 clamp(24px, 3vw, 32px)/1.4 var(--texto) !important; letter-spacing: -.01em; color: var(--tinta); }
 .rodea { position: relative; white-space: nowrap; }
 .rodea svg { position: absolute; left: -16px; top: -12px; width: calc(100% + 32px); height: calc(100% + 24px); overflow: visible; pointer-events: none; }
-.js .rodea path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.js .rodea path { stroke-dasharray: 1 2; stroke-dashoffset: 1; }
 .js .rodea.visible path { animation: rodear .7s steps(8, jump-start) .2s forwards; }
 @keyframes rodear { to { stroke-dashoffset: 0; } }
 
