@@ -10,13 +10,13 @@ Se publica con GitHub Pages en https://antoniapinosalinas.github.io
 - `css/base.css`: colores y letras de todo el sitio.
 - `css/inicio.css` y `js/inicio.js`: la animación del inicio y la línea que se dibuja al bajar.
 - `css/caso.css` y `js/caso.js`: la plantilla de caso y la píldora.
-- `img/dibujos/`: los dibujos. Por ahora son provisorios. Las caras (`cara-1-neutra` a `cara-5-feliz`), el ojo (`ojo-contorno`, `ojo-pupila`, `ojo-cerrado`) y el lápiz (`lapiz-v2`) están dibujados a 68 x 68, 180 x 110, 60 x 60 y 90 x 90 px; el perrito, los audífonos y la flor son de la IA de Figma.
+- `img/dibujos/`: los dibujos. Las caras (`cara-1-neutra` a `cara-5-feliz`, con los rayos aparte en `cara-5-rayos`), el ojo (`ojo-contorno`, `ojo-pupila`, `ojo-cerrado`), el `?`, el perrito (`perrito-mano`) y las palabras de la frase (`frase-observar`, `frase-antes`, `frase-de`, `frase-disenar`) son escaneos de los dibujos de Antonia con crayón, en PNG con fondo transparente. El lápiz (`lapiz-v2.svg`) y la flor (`flor.svg`) siguen siendo provisorios.
 
 ## Cambios frecuentes
 
 **Cambiar la letra escrita a mano.** En `css/base.css` cambia `--mano`. Si la letra es de Google Fonts, agrégala también al enlace de fuentes en el `<head>` de `index.html` y de cada caso.
 
-**Reemplazar un dibujo por uno hecho a mano.** Escanéalo con fondo transparente (PNG), con las mismas proporciones, y guárdalo en `img/dibujos/` con el mismo nombre. Las caras tienen que ir rellenas de blanco por dentro, para que la línea no se vea a través. Si cambia la extensión (de `.svg` a `.png`), cámbiala también donde aparece en `index.html`.
+**Reemplazar un dibujo por otro hecho a mano.** Escanéalo, recórtalo con fondo transparente (PNG) y guárdalo en `img/dibujos/` con el mismo nombre. Las caras tienen que ir rellenas de blanco por dentro, para que la línea no se vea a través. El inicio se genera con un script fuera de este repositorio que mide cada dibujo para ubicarlo; si cambia mucho de proporción, hay que volver a generarlo.
 
 **Agregar un caso.** Copia `caso/autodeterminacion.html` con otro nombre, cambia los textos y, en `index.html`, cambia el `<div class="contenido">` de ese proyecto por `<a class="contenido" href="caso/...">`. La línea lo rodea sola.
 

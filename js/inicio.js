@@ -244,8 +244,8 @@
 
   // 4. La textura "hierve" solo mientras la historia está a la vista (ahorra batería).
   function hervir(si) {
-    document.querySelectorAll('.escenario, .frase').forEach(function (el) {
-      el.classList.toggle('hierve', si && !sinMovimiento.matches);
+    document.querySelectorAll('.hero-anim').forEach(function (el) {
+      el.classList.toggle('vivo', si && !sinMovimiento.matches);
     });
   }
   if (hero && 'IntersectionObserver' in window) {

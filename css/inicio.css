@@ -26,7 +26,11 @@
 
 .hero-textos { text-align: center; padding: 12px 20px 0; }
 .linea { margin: 0; font-size: 15px; letter-spacing: .06em; animation: aparece .04s linear both; }
-.frase { margin: 0 0 6px; font: 400 clamp(34px, 4.6vw, 64px)/1.3 var(--mano); color: var(--azul); }
+.frase { margin: 4px 0 10px; font-size: 1rem; line-height: 1; }
+/* la frase está escrita a mano: cada palabra es una imagen que se "escribe" a saltos */
+.palabras { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 0 calc(var(--alto) * .32); --alto: clamp(42px, 5.2vw, 76px); }
+.palabras .p { display: block; width: auto; height: calc(var(--alto) * var(--h)); animation: escribe calc(var(--n) * .06s) steps(var(--k), jump-none) both; }
+@keyframes escribe { from { clip-path: inset(-10% 100% -10% -4%); } to { clip-path: inset(-10% -4% -10% -4%); } }
 
 .pie-hero {
   display: flex; justify-content: space-between; align-items: flex-end; gap: 20px;
@@ -51,21 +55,24 @@
 @keyframes seqO { 0% { opacity: 0; } 100% { opacity: 1; } }
 @keyframes blinkO { 0% { opacity: 1; } 92% { opacity: 0; } 96% { opacity: 1; } }
 @keyframes blinkC { 0% { opacity: 0; } 92% { opacity: 1; } 96% { opacity: 0; } }
-@keyframes penmove-ancha{0.0%{translate:697.0px 306.7px}9.52%{translate:698.6px 305.7px}14.29%{translate:725.5px 282.2px}19.05%{translate:748.9px 255.0px}23.81%{translate:771.2px 226.9px}28.57%{translate:794.6px 199.7px}33.33%{translate:821.5px 176.2px}38.1%{translate:826.6px 173.2px}52.38%{translate:888.3px 158.5px}57.14%{translate:918.9px 143.4px}61.9%{translate:947.6px 124.9px}66.67%{translate:976.2px 106.6px}71.43%{translate:1006.8px 91.5px}76.19%{translate:1010.6px 90.1px}}
-.v-ancha .pen{translate:697.0px 306.7px;animation-name:muestra,penmove-ancha,se-va}
-@keyframes mira-ancha{0.0%{translate:0px 0px}24.19%{translate:7.6px 8.4px}36.29%{translate:15.2px 6.5px}49.19%{translate:17.5px 5.4px}71.77%{translate:21.2px 2.4px}84.68%{translate:21.9px 1.0px}}
+@keyframes penmove-ancha{0.0%{translate:702.0px 303.4px}9.52%{translate:698.6px 305.7px}14.29%{translate:725.5px 282.2px}19.05%{translate:748.9px 255.0px}23.81%{translate:771.2px 226.9px}28.57%{translate:794.6px 199.7px}33.33%{translate:821.5px 176.2px}38.1%{translate:826.6px 173.2px}52.38%{translate:888.3px 158.5px}57.14%{translate:918.9px 143.4px}61.9%{translate:947.6px 124.9px}66.67%{translate:976.2px 106.6px}71.43%{translate:1006.8px 91.5px}76.19%{translate:1010.6px 90.1px}}
+.v-ancha .pen{translate:702.0px 303.4px;animation-name:muestra,penmove-ancha,se-va}
+@keyframes mira-ancha{0.0%{translate:0px 0px}24.19%{translate:6.9px 5.6px}36.29%{translate:13.8px 4.3px}49.19%{translate:15.9px 3.6px}71.77%{translate:19.3px 1.6px}84.68%{translate:19.9px 0.7px}}
 .v-ancha .iris{animation-name:mira-ancha}
-@keyframes penmove-alta{0.0%{translate:337.6px 441.7px}9.52%{translate:338.6px 439.9px}14.29%{translate:352.6px 406.9px}19.05%{translate:363.6px 372.7px}23.81%{translate:373.7px 338.2px}28.57%{translate:384.2px 303.8px}33.33%{translate:396.8px 270.2px}38.1%{translate:399.4px 264.9px}52.38%{translate:443.0px 235.3px}57.14%{translate:459.6px 215.9px}61.9%{translate:473.1px 194.2px}66.67%{translate:486.1px 172.3px}71.43%{translate:501.2px 151.8px}76.19%{translate:498.3px 155.1px}}
-.v-alta .pen{translate:337.6px 441.7px;animation-name:muestra,penmove-alta,se-va}
-@keyframes mira-alta{0.0%{translate:0px 0px}24.19%{translate:-10.9px 7.8px}36.29%{translate:-4.6px 8.8px}49.19%{translate:0.8px 9.0px}71.77%{translate:9.8px 8.0px}84.68%{translate:18.6px 4.8px}}
+@keyframes penmove-alta{0.0%{translate:340.4px 436.3px}9.52%{translate:338.6px 439.9px}14.29%{translate:352.6px 406.9px}19.05%{translate:363.6px 372.7px}23.81%{translate:373.7px 338.2px}28.57%{translate:384.2px 303.8px}33.33%{translate:396.8px 270.2px}38.1%{translate:399.4px 264.9px}52.38%{translate:443.0px 235.3px}57.14%{translate:459.6px 215.9px}61.9%{translate:473.1px 194.2px}66.67%{translate:486.1px 172.3px}71.43%{translate:501.2px 151.8px}76.19%{translate:498.3px 155.1px}}
+.v-alta .pen{translate:340.4px 436.3px;animation-name:muestra,penmove-alta,se-va}
+@keyframes mira-alta{0.0%{translate:0px 0px}24.19%{translate:-10.0px 5.2px}36.29%{translate:-4.1px 5.9px}49.19%{translate:0.8px 6.0px}71.77%{translate:8.9px 5.4px}84.68%{translate:16.9px 3.2px}}
 .v-alta .iris{animation-name:mira-alta}
 
 
-.hierve { animation: hierve .375s step-end infinite; }
+/* mientras la historia está a la vista, las líneas y los dibujos "hierven" como en stop motion */
+.vivo .lineas { animation: hierve .375s step-end infinite; }
+.vivo .escenario img, .vivo .palabras { animation: tiembla .375s step-end infinite; }
+@keyframes tiembla { 0% { filter: url(#tb1); } 33% { filter: url(#tb2); } 66% { filter: url(#tb3); } }
 .sm { transform-box: fill-box; transform-origin: center; animation: smIn .25s steps(3, jump-none) both; }
 .d { stroke-dasharray: 1 2; stroke-dashoffset: 0; animation: dibuja linear both; }
 .l { animation: aparece .04s linear both; }
-.cara { width: 68px; height: 68px; }
+.cara img { display: block; }
 .vista {
   opacity: 0;
   animation-name: muestra, se-va; animation-duration: .04s, .04s;
@@ -75,11 +82,12 @@
   opacity: 0; transform-origin: 50% 90%;
   animation: muestra .04s linear 2.35s both, se-va .04s linear 3.55s forwards, qwig .5s steps(2, end) infinite alternate;
 }
-.ojo { width: 180px; height: 110px; }
-.ec, .eo { position: absolute; inset: 0; }
+.ojo { position: absolute; }
+.eo { position: absolute; inset: 0; }
+.ec { position: absolute; }
 .ec { opacity: 0; animation-name: seqC, blinkC; animation-timing-function: linear, step-end; animation-fill-mode: both, none; animation-iteration-count: 1, infinite; }
 .eo { animation-name: seqO, blinkO; animation-timing-function: linear, step-end; animation-fill-mode: both, none; animation-iteration-count: 1, infinite; }
-.iris { position: absolute; left: 60px; top: 28px; width: 60px; height: 60px; animation-duration: 6.2s; animation-timing-function: step-end; animation-fill-mode: both; }
+.iris { position: absolute; animation-duration: 6.2s; animation-timing-function: step-end; animation-fill-mode: both; }
 .pen {
   left: 0; top: 0; opacity: 0; pointer-events: none;
   animation-duration: .04s, 2.1s, .04s;
