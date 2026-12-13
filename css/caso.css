@@ -1,0 +1,102 @@
+/* Plantilla de caso: artículo de una columna con la píldora flotante que muestra en qué parte vas. */
+
+/* ---------- píldora ---------- */
+.pildora {
+  position: fixed; top: 16px; left: 50%; z-index: 20;
+  translate: -50% 0;
+  display: flex; align-items: center; gap: 18px;
+  padding: 12px 22px;
+  background: var(--papel); border: 1.5px solid var(--tinta); border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(30, 43, 47, .14);
+  font-size: 14px;
+  opacity: 0; visibility: hidden;
+  transition: opacity .2s, visibility .2s;
+}
+.pildora.ver { opacity: 1; visibility: visible; }
+
+.puntos { position: relative; display: flex; gap: 22px; margin: 0; padding: 0; list-style: none; }
+.puntos::before, .puntos::after {
+  content: ''; position: absolute; left: 7px; top: 50%; height: 2px; margin-top: -1px;
+}
+.puntos::before { right: 7px; background: var(--linea); }
+.puntos::after { width: var(--avance, 0px); background: var(--azul); }
+.puntos li { position: relative; z-index: 1; }
+.puntos a { position: relative; display: grid; place-items: center; width: 14px; height: 14px; }
+.puntos a::after { content: ''; position: absolute; inset: -14px -10px; } /* área para tocar más grande */
+.punto { width: 10px; height: 10px; border-radius: 50%; background: var(--papel); border: 1.5px solid var(--gris); }
+.hecho .punto { background: var(--azul); border-color: var(--azul); }
+.aqui .punto { width: 14px; height: 14px; background: var(--coral); border-color: var(--coral); }
+.tip {
+  position: absolute; top: calc(100% + 16px); left: 50%; translate: -50% 0;
+  white-space: nowrap; background: var(--tinta); color: var(--papel);
+  font-size: 12px; padding: 6px 10px; border-radius: 8px;
+  opacity: 0; pointer-events: none;
+}
+.puntos a:hover .tip, .puntos a:focus-visible .tip { opacity: 1; }
+.actual { font-weight: 500; white-space: nowrap; }
+.cuenta { color: var(--gris); white-space: nowrap; }
+.corta { display: none; font-weight: 500; }
+
+/* ---------- artículo ---------- */
+.articulo { max-width: 808px; margin: 0 auto; padding: 72px 24px 90px; }
+.borrador {
+  display: inline-block; margin: 0 0 30px; padding: 6px 10px;
+  font-size: 13px; color: var(--gris); border: 1px dashed var(--gris-claro); border-radius: 8px;
+}
+.eyebrow { margin: 0; font-size: 14px; letter-spacing: .04em; color: var(--gris); }
+.articulo h1 { margin: 10px 0 16px; font: 500 clamp(34px, 5vw, 58px)/1.1 var(--mono); letter-spacing: -.03em; }
+.bajada { margin: 0; font: 400 21px/1.5 var(--texto); }
+
+.ficha { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 20px 30px; margin: 36px 0 0; }
+.ficha dt { margin-bottom: 6px; font-size: 13px; color: var(--gris); }
+.ficha dd { margin: 0; font: 400 15px/1.45 var(--texto); }
+
+.ph {
+  display: grid; place-items: center; min-height: 260px; margin: 40px 0;
+  padding: 20px; text-align: center;
+  background: rgba(222, 217, 207, .45); border: 1.5px dashed var(--gris); border-radius: 10px;
+  font-size: 13px; color: var(--gris);
+}
+.ancho { width: min(1200px, 100vw - 48px); margin-left: calc(50% - min(600px, 50vw - 24px)); min-height: 460px; }
+
+.parte { margin-top: 76px; scroll-margin-top: 100px; }
+.parte h2 { margin: 0 0 18px; font: 400 14px/1.2 var(--mono); letter-spacing: .04em; color: var(--coral); }
+.parte p { margin: 0 0 16px; font: 400 18px/1.65 var(--texto); }
+.por-escribir { color: var(--gris) !important; }
+
+.hallazgo {
+  margin: 30px 0; padding: 26px 30px;
+  background: rgba(242, 194, 70, .35); border-radius: 10px;
+  font: 400 26px/1.45 var(--mano); color: var(--azul);
+}
+.hallazgo p { font: inherit !important; margin: 0 !important; }
+
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.trio .ph { margin: 0; min-height: 300px; }
+
+.hoy { padding: 26px 30px; background: var(--papel); border: 1.5px dashed var(--azul); border-radius: 14px; }
+.hoy h2 { margin-bottom: 12px; }
+.hoy .mano { font: 400 26px/1.45 var(--mano) !important; color: var(--azul); }
+
+.siguiente { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-top: 70px; font-size: 15px; }
+.siguiente .pronto { color: var(--gris); }
+
+/* ---------- celular ---------- */
+@media (max-width: 700px) {
+  .pildora { gap: 12px; padding: 10px 16px; }
+  .puntos { gap: 10px; }
+  .actual, .cuenta { display: none; }
+  .corta { display: inline; font-size: 12px; }
+  .articulo { padding: 48px 20px 70px; }
+  .bajada { font-size: 19px; }
+  .parte p { font-size: 17px; }
+  .ancho { min-height: 220px; }
+  .ph { min-height: 200px; }
+  .trio { grid-template-columns: 1fr; }
+  .trio .ph { min-height: 200px; }
+  .hallazgo { padding: 20px 22px; font-size: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pildora { transition: none; }
+}
