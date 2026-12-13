@@ -54,29 +54,34 @@
 .ph {
   display: grid; place-items: center; min-height: 260px; margin: 40px 0;
   padding: 20px; text-align: center;
-  background: rgba(222, 217, 207, .45); border: 1.5px dashed var(--gris); border-radius: 10px;
+  background: var(--gris-fondo); border: 1px dashed var(--gris-claro); border-radius: 10px;
   font-size: 13px; color: var(--gris);
 }
 .ancho { width: min(1200px, 100vw - 48px); margin-left: calc(50% - min(600px, 50vw - 24px)); min-height: 460px; }
 
-.parte { margin-top: 76px; scroll-margin-top: 100px; }
-.parte h2 { margin: 0 0 18px; font: 400 14px/1.2 var(--mono); letter-spacing: .04em; color: var(--coral); }
+.parte { margin-top: 76px; padding-top: 22px; border-top: 1px solid var(--tinta); scroll-margin-top: 100px; }
+.parte h2 { margin: 0 0 20px; font: 500 15px/1.2 var(--mono); letter-spacing: .04em; color: var(--tinta); }
+.parte h2 .n { color: var(--c); }
+.articulo h1 .color { color: var(--c); }
 .parte p { margin: 0 0 16px; font: 400 18px/1.65 var(--texto); }
 .por-escribir { color: var(--gris) !important; }
 
-.hallazgo {
-  margin: 30px 0; padding: 26px 30px;
-  background: rgba(242, 194, 70, .35); border-radius: 10px;
-  font: 400 26px/1.45 var(--mano); color: var(--azul);
-}
-.hallazgo p { font: inherit !important; margin: 0 !important; }
+/* hallazgo: frase grande con la parte clave rodeada a mano */
+.hallazgo { margin: 36px 0; }
+.hallazgo .etq { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font: 400 13px/1 var(--mono); letter-spacing: .06em; color: var(--c); }
+.hallazgo .etq::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.hallazgo blockquote { margin: 0; }
+.hallazgo blockquote p { margin: 0 !important; font: 400 clamp(24px, 3vw, 32px)/1.4 var(--texto) !important; letter-spacing: -.01em; color: var(--tinta); }
+.rodea { position: relative; white-space: nowrap; }
+.rodea svg { position: absolute; left: -16px; top: -12px; width: calc(100% + 32px); height: calc(100% + 24px); overflow: visible; pointer-events: none; }
+.js .rodea path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.js .rodea.visible path { animation: rodear .7s steps(8, jump-start) .2s forwards; }
+@keyframes rodear { to { stroke-dashoffset: 0; } }
 
 .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .trio .ph { margin: 0; min-height: 300px; }
 
-.hoy { padding: 26px 30px; background: var(--papel); border: 1.5px dashed var(--azul); border-radius: 14px; }
-.hoy h2 { margin-bottom: 12px; }
-.hoy .mano { font: 400 26px/1.45 var(--mano) !important; color: var(--azul); }
+.hoy .mano { font: 400 30px/1.45 var(--mano) !important; color: var(--azul); }
 
 .siguiente { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-top: 70px; font-size: 15px; }
 .siguiente .pronto { color: var(--gris); }
@@ -94,9 +99,10 @@
   .ph { min-height: 200px; }
   .trio { grid-template-columns: 1fr; }
   .trio .ph { min-height: 200px; }
-  .hallazgo { padding: 20px 22px; font-size: 22px; }
+  .rodea { white-space: normal; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .pildora { transition: none; }
+  .js .rodea path { stroke-dashoffset: 0; animation: none !important; }
 }

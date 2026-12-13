@@ -52,4 +52,15 @@
   addEventListener('scroll', pedir, { passive: true });
   addEventListener('resize', function () { antes = -2; pedir(); });
   revisar();
+
+  // la parte clave del hallazgo se rodea a mano al llegar a ella
+  const rodeos = document.querySelectorAll('.rodea');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -25% 0px' });
+    rodeos.forEach(function (r) { io.observe(r); });
+  } else {
+    rodeos.forEach(function (r) { r.classList.add('visible'); });
+  }
 })();

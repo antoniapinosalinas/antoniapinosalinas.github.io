@@ -2,8 +2,9 @@
 
 :root {
   /* colores */
-  --fondo: #F4EFE6;      /* papel ahuesado */
-  --papel: #FBF8F2;      /* tarjetas */
+  --fondo: #FFFFFF;      /* blanco */
+  --papel: #FFFFFF;      /* tarjetas */
+  --gris-fondo: #F4F3F0; /* espacios para imágenes */
   --tinta: #1E2B2F;      /* texto principal */
   --gris: #3B4446;       /* texto secundario */
   --gris-claro: #8D918C; /* líneas punteadas */
@@ -11,7 +12,6 @@
   --azul: #2333A8;       /* lo escrito a mano y los enlaces */
   --coral: #D9653F;      /* acento: el quiebre, lo que estás viendo */
   --amarillo: rgba(242, 194, 70, .55); /* resaltado */
-  --cuadro: rgba(35, 51, 168, .07);    /* cuadritos del fondo */
 
   /* letras: cambia la letra a mano solo aquí */
   --mono: 'Roboto Mono', ui-monospace, monospace;
@@ -25,11 +25,7 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background-color: var(--fondo);
-  background-image:
-    linear-gradient(var(--cuadro) 1px, transparent 1px),
-    linear-gradient(90deg, var(--cuadro) 1px, transparent 1px);
-  background-size: 36px 36px;
+  background: var(--fondo);
   color: var(--tinta);
   font-family: var(--mono);
   -webkit-font-smoothing: antialiased;
@@ -58,7 +54,7 @@ img { max-width: 100%; }
   display: flex; justify-content: space-between; gap: 16px;
   padding: 30px 60px 18px; margin: 0;
   font-size: 15px; letter-spacing: .04em; color: var(--gris);
-  border-bottom: 1.5px dotted var(--gris-claro);
+  border-bottom: 1px solid var(--tinta);
   margin-inline: 0;
 }
 .top a { color: inherit; text-decoration: none; }

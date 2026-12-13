@@ -22,6 +22,7 @@
 
   // 2. La línea: pasa por la puerta de la historia, por cada punto del recorrido y termina en la flor.
   let muestras = [];
+  let puntos = [];
   let largo = 0;
   let lista = false; // la línea espera a que termine la historia (o a que la persona baje)
   let espera;
@@ -89,14 +90,27 @@
       maxY = Math.max(maxY, p.y);
       muestras.push([maxY, i / N]);
     }
+    // en qué parte de la línea queda cada punto, para llenarlo de color cuando la línea llegue
+    puntos = [];
+    pines.forEach(function (p) {
+      const r = p.getBoundingClientRect();
+      const y = r.top - r0.top + r.height / 2 - 2;
+      let parte = 1;
+      for (let i = 0; i < muestras.length; i++) { if (muestras[i][0] >= y) { parte = muestras[i][1]; break; } }
+      puntos.push([p, parte]);
+    });
     avanzar();
   }
 
   // Dibuja la línea hasta un poco más abajo de la mitad de la pantalla.
+  function llenar(parte) {
+    puntos.forEach(function (x) { x[0].classList.toggle('lleno', parte >= x[1] - 0.002); });
+  }
+
   function avanzar() {
     if (!muestras.length) return;
-    if (sinMovimiento.matches) { path.style.strokeDashoffset = 0; return; }
-    if (!lista) { path.style.strokeDashoffset = largo; return; }
+    if (sinMovimiento.matches) { path.style.strokeDashoffset = 0; llenar(1); return; }
+    if (!lista) { path.style.strokeDashoffset = largo; llenar(0); return; }
     const objetivo = -pagina.getBoundingClientRect().top + innerHeight * 0.62;
     let parte = 0;
     for (let i = 0; i < muestras.length; i++) {
@@ -106,6 +120,7 @@
     // al llegar al final de la página la línea termina en la flor
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) parte = 1;
     path.style.strokeDashoffset = largo * (1 - parte);
+    llenar(parte);
   }
 
   function esperarHistoria() {
