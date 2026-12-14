@@ -39,7 +39,7 @@
 .foto, .video { margin: 36px 0; }
 .foto img, .video video { display: block; width: 100%; height: auto; border-radius: 10px; background: #fff; }
 .foto figcaption, .video figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 10px; font: 400 14px/1.5 var(--texto); color: var(--gris); }
-.ancho { width: min(1200px, 100vw - 48px); margin-left: calc(50% - min(600px, 50vw - 24px)); margin-right: 0; }
+.ancho { width: min(960px, 100vw - 48px); margin-left: calc(50% - min(480px, 50vw - 24px)); margin-right: 0; }
 .ver-grande { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border: 1.5px solid var(--azul); border-radius: 999px; color: var(--azul); font: 500 14px/1.4 var(--texto); text-decoration: none; }
 .ver-grande::before { content: ''; width: 13px; height: 13px; border: 2px solid currentColor; border-radius: 50%; box-shadow: 5px 5px 0 -3.5px currentColor; }
 .ver-grande:hover { background: var(--azul); color: #fff; }
@@ -95,7 +95,7 @@
 @media (max-width: 1099px) { .riel { display: none; } }
 /* con el riel visible, lo ancho deja libre el margen izquierdo */
 @media (min-width: 1100px) {
-  .ancho { width: min(1200px, 100vw - 144px); margin-left: calc(50% - min(600px, 50vw - 72px)); }
+  .ancho { width: min(960px, 100vw - 144px); margin-left: calc(50% - min(480px, 50vw - 72px)); }
 }
 .portada img { border-radius: 14px; }
 .pausa {
@@ -105,6 +105,10 @@
 }
 .pausa:hover { background: var(--tinta); color: var(--fondo); }
 .desliza { overflow-x: auto; overscroll-behavior-x: contain; border-radius: 10px; }
+.desliza { scrollbar-width: thin; scrollbar-color: var(--linea) transparent; }
+/* Journeys y mapa: más grandes que la ventana; se corren solos siguiendo el dibujo */
+.panea .desliza video { width: 1500px; max-width: none; }
+.panea .desliza + figcaption::after { content: 'se mueve sola mientras se dibuja; también puedes deslizarla'; width: 100%; font-size: 13px; }
 .desliza:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
 
 /* punto de partida */
@@ -249,6 +253,7 @@
   .persona h3 { font-size: 22px; }
   .persona-listas { grid-template-columns: 1fr; gap: 14px; }
   .desliza video { width: 900px; max-width: none; }
+  .panea .desliza video { width: 1100px; }
   .video .desliza + figcaption::after { content: 'desliza para ver todo'; width: 100%; font-size: 13px; }
   .onboarding { grid-template-columns: 1fr; gap: 20px; justify-items: center; }
   .ob-celu { width: min(260px, 70vw); }

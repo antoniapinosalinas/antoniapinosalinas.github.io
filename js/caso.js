@@ -47,6 +47,36 @@
     rotulo();
   });
 
+  // ---------- journeys que se corren solos ----------
+  // La ventana muestra una parte; mientras el video se dibuja de izquierda a derecha,
+  // la ventana avanza con él. Si la persona la mueve a mano, se respeta hasta la próxima vuelta.
+  document.querySelectorAll('.panea').forEach(function (fig) {
+    const caja = fig.querySelector('.desliza');
+    const v = fig.querySelector('video');
+    if (!caja || !v) return;
+    let aMano = false, previo = 0, raf = 0;
+    function tramo(t) { // 0 al 15 % quieto, avanza hasta el 85 %, después quieto
+      const d = v.duration || 1, x = (t / d - 0.15) / 0.7;
+      const k = Math.min(1, Math.max(0, x));
+      return k * k * (3 - 2 * k);
+    }
+    function paso() {
+      raf = 0;
+      if (v.paused) return;
+      if (v.currentTime < previo - 1) aMano = false; // empezó otra vuelta
+      previo = v.currentTime;
+      if (!aMano) {
+        const max = caja.scrollWidth - caja.clientWidth;
+        caja.scrollLeft = max * tramo(v.currentTime);
+      }
+      raf = requestAnimationFrame(paso);
+    }
+    v.addEventListener('play', function () { if (!raf) raf = requestAnimationFrame(paso); });
+    ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (ev) {
+      caja.addEventListener(ev, function () { aMano = true; }, { passive: true });
+    });
+  });
+
   // ---------- quiebres ----------
   const qLista = document.querySelector('.q-lista');
   const qBotones = Array.from(document.querySelectorAll('.q-boton'));
