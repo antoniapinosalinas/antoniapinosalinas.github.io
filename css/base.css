@@ -69,6 +69,7 @@ img { max-width: 100%; }
   cursor: pointer;
 }
 .boton:hover { background: var(--tinta); color: var(--fondo); }
+.boton[hidden] { display: none; }
 
 mark {
   color: inherit;

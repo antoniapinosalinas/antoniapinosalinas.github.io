@@ -1,5 +1,5 @@
-// Inicio: escala la escena, dibuja la línea de crayón al bajar (rodeando cada proyecto)
-// y maneja pausar / ver de nuevo.
+// Inicio: la historia (video stop motion hecho en Figma) con la frase escrita encima,
+// la línea de crayón que se dibuja al bajar (rodeando cada proyecto) y pausar / ver de nuevo.
 (function () {
   const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)');
   const pagina = document.querySelector('.pagina');
@@ -7,23 +7,73 @@
   const path = svg && svg.querySelector('.linea-trazo');
   const medidor = svg && svg.querySelector('.medidor');
   const hero = document.querySelector('.hero');
-  const ESPERA = 8000; // lo que dura la historia antes de que la línea pueda empezar
+  const ESPERA = 18500; // lo que dura la historia antes de que la línea pueda empezar sola
 
-  // 1. Hay dos escenas: una ancha (1200 x 450) para computador y una alta (600 x 640) para celular.
-  //    La que se ve se escala para caber en el espacio que queda en la pantalla.
-  function escalar() {
-    document.querySelectorAll('.escena').forEach(function (e) {
-      const w = e.clientWidth;
-      const h = e.clientHeight;
-      if (!w || !h) return; // la que no se está mostrando
-      const ew = Number(e.dataset.w) || 1200;
-      const eh = Number(e.dataset.h) || 450;
-      const s = Math.min(w / ew, (h - 6) / eh, 1.15);
-      e.style.setProperty('--s', s);
-      e.style.setProperty('--x', ((w - ew * s) / 2) + 'px');
-      e.style.setProperty('--y', Math.max(0, (h - eh * s) * 0.6) + 'px');
+  // 1. La historia: un video sin sonido (12 cuadros por segundo, como stop motion).
+  //    En pantallas chicas se carga una versión más liviana. La frase se escribe encima, al final.
+  const video = document.querySelector('.video-historia');
+  const lineasFrase = Array.prototype.slice.call(document.querySelectorAll('.fl'));
+  const btnPausa = document.getElementById('pausar');
+  const btnOtraVez = document.getElementById('de-nuevo');
+  let mirando = 0;
+
+  function grande() {
+    const caja = video && video.parentElement;
+    return !!caja && caja.clientWidth * (window.devicePixelRatio || 1) > 1150;
+  }
+  // cuánto se ve de cada línea de la frase en el segundo t (a saltos de 1/12 s)
+  function escribirFrase(t) {
+    lineasFrase.forEach(function (el) {
+      const desde = Number(el.dataset.desde), dura = Number(el.dataset.dura);
+      let p = Math.max(0, Math.min(1, (t - desde) / dura));
+      p = Math.floor(p * dura * 12) / Math.max(1, Math.round(dura * 12));
+      if (t >= desde + dura) p = 1;
+      el.style.clipPath = p >= 1 ? 'none' : 'inset(-12% ' + (100 - p * 100).toFixed(1) + '% -12% -4%)';
     });
   }
+  function seguirFrase() {
+    cancelAnimationFrame(mirando);
+    const paso = function () {
+      escribirFrase(video.ended ? 999 : video.currentTime);
+      if (!video.paused && !video.ended) mirando = requestAnimationFrame(paso);
+    };
+    paso();
+  }
+  function marcarPausa(pausado) {
+    if (!btnPausa) return;
+    btnPausa.setAttribute('aria-pressed', String(pausado));
+    btnPausa.textContent = pausado ? 'seguir' : 'pausar';
+  }
+  function reproducir() {
+    if (!video) return;
+    const r = video.play();
+    if (r && r.catch) r.catch(function () { mostrarFinal(); });
+    marcarPausa(false);
+  }
+  // sin animación (o si el navegador no deja reproducir): se ve el último cuadro con la frase completa
+  function mostrarFinal() {
+    if (!video) return;
+    video.poster = grande() ? video.dataset.fin : video.dataset.finChico;
+    escribirFrase(999);
+    if (btnPausa) btnPausa.hidden = true;
+  }
+  if (video) {
+    if (!grande()) video.poster = 'img/historia/primero-chica.webp';
+    // MP4 (H.264) donde el navegador lo asegura (Safari, Chrome); si no, WebM
+    const mp4 = video.canPlayType('video/mp4; codecs="avc1.640032"') === 'probably';
+    const archivo = grande() ? video.dataset.grande : video.dataset.chico;
+    video.src = mp4 ? archivo : archivo.replace(/\.mp4$/, '.webm');
+    video.addEventListener('play', seguirFrase);
+    video.addEventListener('seeked', seguirFrase);
+    video.addEventListener('ended', function () {
+      escribirFrase(999);
+      if (btnPausa) btnPausa.hidden = true;
+      lista = true; avanzar();
+    });
+    if (sinMovimiento.matches) mostrarFinal();
+    else { escribirFrase(0); video.autoplay = true; reproducir(); }
+  }
+  function escalar() {}
 
   // 2. La línea.
   let anclas = [];     // [y en la página, parte de la línea dibujada]
@@ -353,7 +403,7 @@
     revelar.forEach(function (el) { el.classList.add('visible'); });
   }
 
-  // 4. La textura "hierve" solo mientras la historia está a la vista (ahorra batería).
+  // 4. La frase "tiembla" como stop motion solo mientras la historia está a la vista (ahorra batería).
   function hervir(si) {
     document.querySelectorAll('.hero-anim').forEach(function (el) {
       el.classList.toggle('vivo', si && !sinMovimiento.matches);
@@ -364,27 +414,21 @@
   }
 
   // 5. Pausar y ver de nuevo.
-  const btnPausa = document.getElementById('pausar');
-  const btnOtraVez = document.getElementById('de-nuevo');
   if (btnPausa) {
     btnPausa.addEventListener('click', function () {
-      const anim = document.querySelector('.hero-anim');
-      const pausar = !anim.classList.contains('pausado');
-      anim.classList.toggle('pausado', pausar);
-      btnPausa.setAttribute('aria-pressed', String(pausar));
-      btnPausa.textContent = pausar ? 'seguir' : 'pausar';
+      if (!video) return;
+      if (video.paused) reproducir(); else { video.pause(); marcarPausa(true); }
     });
   }
   if (btnOtraVez) {
     btnOtraVez.addEventListener('click', function () {
-      const anim = document.querySelector('.hero-anim');
-      const nueva = anim.cloneNode(true);
-      nueva.classList.remove('pausado');
-      anim.replaceWith(nueva);
-      if (btnPausa) { btnPausa.setAttribute('aria-pressed', 'false'); btnPausa.textContent = 'pausar'; }
-      escalar();
+      if (!video) return;
+      video.poster = grande() ? 'img/historia/primero.webp' : 'img/historia/primero-chica.webp';
+      video.currentTime = 0;
+      escribirFrase(0);
+      if (btnPausa) btnPausa.hidden = false;
+      reproducir();
       hervir(true);
-      if (scrollY < 40) esperarHistoria();
     });
   }
 
