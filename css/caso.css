@@ -38,7 +38,6 @@
 /* imágenes y videos */
 .foto, .video { margin: 36px 0; }
 .foto img, .video video { display: block; width: 100%; height: auto; border-radius: 10px; background: #fff; }
-.video video { border: 1px solid var(--linea); }
 .foto figcaption, .video figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 10px; font: 400 14px/1.5 var(--texto); color: var(--gris); }
 .ancho { width: min(1200px, 100vw - 48px); margin-left: calc(50% - min(600px, 50vw - 24px)); margin-right: 0; }
 .video.angosto { width: min(900px, 100vw - 48px); margin-left: calc(50% - min(450px, 50vw - 24px)); }
@@ -74,6 +73,8 @@
 .riel a::before { content: ''; flex: none; width: 15px; height: 15px; margin-left: 3px; border: 2.5px solid var(--azul); border-radius: 52% 45% 55% 48%; background: #fff; transform: rotate(-12deg); transition: background .2s, transform .2s; }
 .riel .hecha a::before { background: var(--azul); }
 .riel a[aria-current] { color: var(--coral); }
+.riel b { min-width: 18px; font: 400 13px/1 var(--mono); color: var(--gris); }
+.riel a[aria-current] b { color: var(--coral); }
 .riel a[aria-current]::before { border-color: var(--coral); background: var(--coral); transform: rotate(8deg) scale(1.35); }
 .riel a span { padding: 2px 8px 4px 4px; border-radius: 6px; background: rgba(255,255,255,.92); opacity: 0; transform: translateX(-4px); transition: opacity .2s, transform .2s; }
 .riel a[aria-current] span, .riel a:hover span, .riel a:focus-visible span { opacity: 1; transform: none; }
