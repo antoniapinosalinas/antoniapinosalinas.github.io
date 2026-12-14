@@ -6,7 +6,7 @@
   font-size: 13px; color: var(--gris); border: 1px dashed var(--gris-claro); border-radius: 8px;
 }
 .eyebrow { margin: 0; font-size: 14px; letter-spacing: .02em; color: var(--gris); }
-.articulo h1 { margin: 12px 0 18px; font: 500 clamp(32px, 4.6vw, 52px)/1.12 var(--texto); letter-spacing: -.02em; }
+.articulo h1 { margin: 12px 0 18px; font: 500 clamp(32px, 4.6vw, 52px)/1.12 var(--texto); letter-spacing: -.02em; color: var(--azul); }
 .bajada { margin: 0; font: 400 21px/1.5 var(--texto); color: var(--gris); }
 
 /* en corto: tres líneas para entender el caso sin leerlo entero */
@@ -43,6 +43,15 @@
 .ver-grande { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border: 1.5px solid var(--azul); border-radius: 999px; color: var(--azul); font: 500 14px/1.4 var(--texto); text-decoration: none; }
 .ver-grande::before { content: ''; width: 13px; height: 13px; border: 2px solid currentColor; border-radius: 50%; box-shadow: 5px 5px 0 -3.5px currentColor; }
 .ver-grande:hover { background: var(--azul); color: #fff; }
+
+/* Su nombre escrito a crayón, siempre abajo: lleva al inicio */
+.firma { position: fixed; left: 22px; bottom: 16px; z-index: 8; display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 12px; background: rgba(255,255,255,.9); text-decoration: none; }
+.firma img { display: block; width: 168px; height: auto; transition: transform .2s; }
+.firma-dice { position: absolute; left: calc(100% + 4px); top: 50%; margin-top: -12px; padding: 5px 8px; border-radius: 8px; background: #fff; white-space: nowrap; font: 400 13px/1 var(--mono); color: var(--azul); opacity: 0; transform: translateX(-4px); pointer-events: none; transition: opacity .2s, transform .2s; }
+.firma:hover img, .firma:focus-visible img { transform: rotate(-2deg) scale(1.04); }
+.firma:hover .firma-dice, .firma:focus-visible .firma-dice { opacity: 1; transform: none; }
+.firma:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+body { padding-bottom: 70px; }
 
 /* Pestañas de arquetipos: se ve uno a la vez */
 .arq-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 44px 0 8px; }
@@ -107,7 +116,7 @@
 .desliza { overflow-x: auto; overscroll-behavior-x: contain; border-radius: 10px; }
 .desliza { scrollbar-width: thin; scrollbar-color: var(--linea) transparent; }
 /* Journeys y mapa: más grandes que la ventana; se corren solos siguiendo el dibujo */
-.panea .desliza video { width: 1500px; max-width: none; }
+.panea .desliza video { width: 2200px; max-width: none; }
 .panea .desliza + figcaption::after { content: 'se mueve sola mientras se dibuja; también puedes deslizarla'; width: 100%; font-size: 13px; }
 .desliza:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
 
@@ -253,7 +262,7 @@
   .persona h3 { font-size: 22px; }
   .persona-listas { grid-template-columns: 1fr; gap: 14px; }
   .desliza video { width: 900px; max-width: none; }
-  .panea .desliza video { width: 1100px; }
+  .panea .desliza video { width: 1400px; }
   .video .desliza + figcaption::after { content: 'desliza para ver todo'; width: 100%; font-size: 13px; }
   .onboarding { grid-template-columns: 1fr; gap: 20px; justify-items: center; }
   .ob-celu { width: min(260px, 70vw); }
@@ -263,6 +272,8 @@
 }
 
 @media (max-width: 700px) {
+  .firma { left: 12px; bottom: 10px; padding: 4px 8px; }
+  .firma img { width: 120px; }
   .arq-tabs { gap: 8px; }
   .arq-tabs [role=tab] { flex-direction: column; align-items: center; gap: 6px; padding: 10px 6px; text-align: center; }
   .arq-tabs [role=tab] > span { align-items: center; }
@@ -271,6 +282,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .arq-tabs [role=tab] { transition: none; transform: none !important; }
+  .firma img, .firma-dice { transition: none; }
   .riel, .riel-lleno, .riel a::before, .riel a span { transition: none; }
   .js .rodea svg, .js .subraya { clip-path: none; animation: none !important; }
   .ob-celu img.cambia, .js .q-lista.llaman .q-boton, .js .cartas.llaman .frente { animation: none !important; }
