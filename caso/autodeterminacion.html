@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Autodeterminación y apoyos · Antonia Pino</title>
-<meta name="description" content="Proyecto de título: cómo estudiantes autistas deciden sobre sus apoyos en la universidad.">
+<meta name="description" content="Proyecto de título: un sistema híbrido para que estudiantes autistas comprendan, decidan, usen y ajusten sus apoyos universitarios.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Inter:wght@400;500&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -41,64 +41,228 @@
 </nav>
 
 <main class="articulo" id="contenido">
-  <p class="borrador">Borrador: los textos vienen del portafolio anterior y hay que actualizarlos.</p>
+  <p class="borrador">Borrador: textos armados desde la lámina final, por revisar.</p>
   <p class="eyebrow">proyecto de título · 2026</p>
   <h1>Autodeterminación y <span class="color">apoyos</span> universitarios</h1>
-  <p class="bajada">Cómo estudiantes autistas deciden sobre sus apoyos en la universidad, con el programa PUCV Inclusiva como caso.</p>
+  <p class="bajada">Un sistema híbrido, con un soporte para la entrevista y una web adaptativa, para que estudiantes autistas comprendan, decidan, usen y ajusten sus apoyos en la universidad.</p>
 
   <dl class="ficha">
-    <div><dt>contexto</dt><dd>Taller de Título, mención Diseño de Interacción, e[ad] PUCV. Parte del Fondecyt N1251541.</dd></div>
+    <div><dt>contexto</dt><dd>Taller de Título, mención Diseño de Interacción, e[ad] PUCV. Parte del Fondecyt N° 1251541, junto a PUCV Inclusiva.</dd></div>
     <div><dt>guías</dt><dd>Katherine Exss y Vanessa Vega</dd></div>
-    <div><dt>métodos</dt><dd>Entrevistas, codificación por categorías, mapa conceptual, modelo visual, arquetipos y journey maps</dd></div>
+    <div><dt>métodos</dt><dd>Entrevistas, codificación, mapa del servicio, arquetipos, journey maps y prototipos</dd></div>
     <div><dt>herramientas</dt><dd>Figma, FigJam, Word y Excel</dd></div>
   </dl>
 
-  <figure class="ph ancho">imagen principal o gif del proyecto</figure>
+  <figure class="foto ancho portada">
+    <img src="../img/casos/autodeterminacion/portada.webp" width="2400" height="1300" alt="El tablero impreso «Mis apoyos este semestre», con el recorrido del semestre y cuatro tarjetas verdes, y al lado un celular que muestra la pantalla «Así quedó tu web» del onboarding.">
+    <figcaption>El soporte que se usa en la entrevista y la web que cada estudiante ajusta a su manera.</figcaption>
+  </figure>
 
+  <!-- 01 -->
   <section class="parte" id="partida" aria-labelledby="h-partida">
     <h2 id="h-partida"><span class="n">01</span> · punto de partida</h2>
-    <p>El programa ofrece apoyos, pero a muchos estudiantes les cuesta saber que existen, entender qué pueden pedir y ver qué pasa con lo que acuerdan.</p>
-    <p>Quiero entender en qué momentos pueden decidir y en cuáles la carga queda sobre ellos.</p>
-    <figure class="ph">modelo visual del programa (versión final)</figure>
+    <p>PUCV Inclusiva acompaña a estudiantes con discapacidad o neurodivergencia. Son 6 profesionales para cerca de 1000 estudiantes, y este año se sumaron unos 280.</p>
+    <p>Para entrar, el estudiante se declara o le escribe al programa, acuerda sus apoyos en una entrevista y una ficha llega a sus profesores.</p>
+
+    <div class="dos-lados">
+      <div>
+        <p class="etq-chica">en el papel</p>
+        <p>Derechos, políticas y ajustes razonables.</p>
+      </div>
+      <div class="vivido">
+        <p class="etq-chica">en la práctica</p>
+        <p>Reglas poco claras, sobrecarga e incertidumbre.</p>
+      </div>
+    </div>
+
+    <p>Me apoyé en la Teoría de la Agencia Causal, a partir de 10 artículos. De ahí salen tres cosas que el estudiante tiene que poder hacer con sus apoyos:</p>
+    <dl class="agencia">
+      <div><dt>decidir</dt><dd>comprender y elegir</dd></div>
+      <div><dt>actuar</dt><dd>usar y ajustar</dd></div>
+      <div><dt>creer</dt><dd>que puede, en todos los pasos</dd></div>
+    </dl>
+
+    <p class="pregunta"><span class="etq-chica">pregunta de diseño</span>¿Cómo puede el diseño de interacción ayudar a que el estudiante comprenda, decida, use y ajuste sus apoyos?</p>
   </section>
 
+  <!-- 02 -->
   <section class="parte" id="observe" aria-labelledby="h-observe">
     <h2 id="h-observe"><span class="n">02</span> · qué observé</h2>
-    <p>Primero codifiqué 12 entrevistas a profesionales de apoyo de tres universidades, siete de ellas del programa. Ahora estoy entrevistando a estudiantes, dentro y fuera del programa.</p>
-    <p>Las dos miradas se complementan: los profesionales cuentan cómo funciona el programa por dentro y los estudiantes, cómo lo viven. Con las entrevistas y un formulario armé cuatro arquetipos.</p>
-    <figure class="ph ancho">gif: journey map que se dibuja</figure>
+    <p>Codifiqué 12 entrevistas a profesionales de apoyo de tres universidades y entrevisté a 7 estudiantes, dentro y fuera del programa. Con eso armé dos arquetipos del programa y uno de contexto, cada uno con su journey map.</p>
+
+    <div class="personas">
+      <div class="pestanas" role="tablist" aria-label="Arquetipos">
+        <button role="tab" id="t-camila" aria-controls="p-camila" aria-selected="true">Camila</button>
+        <button role="tab" id="t-matias" aria-controls="p-matias" aria-selected="false" tabindex="-1">Matías</button>
+        <button role="tab" id="t-tomas" aria-controls="p-tomas" aria-selected="false" tabindex="-1">Tomás</button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-camila" aria-labelledby="t-camila" tabindex="0">
+        <p class="quien"><strong>Llega durante la carrera.</strong> Revela su diagnóstico ya en la universidad y se acerca al programa cuando algo le cuesta.</p>
+        <p class="cita">“Me tenían que dar muchos ejemplos…”</p>
+      </div>
+      <div class="panel" role="tabpanel" id="p-matias" aria-labelledby="t-matias" tabindex="0" hidden>
+        <p class="quien"><strong>Entra desde el primer año.</strong> Viene del PIE del colegio y espera que la universidad funcione igual.</p>
+        <p class="cita">“Pensé que acá iba a ser como en el colegio.”</p>
+      </div>
+      <div class="panel" role="tabpanel" id="p-tomas" aria-labelledby="t-tomas" tabindex="0" hidden>
+        <p class="quien"><strong>No llega a entrar.</strong> Podría usar el programa, pero no se acerca. Muestra dónde se pierde la entrada.</p>
+        <p class="cita">“No es tan urgente, lo veo más adelante.”</p>
+      </div>
+    </div>
+
+    <figure class="foto ancho journey">
+      <div class="desliza" tabindex="0" role="region" aria-label="Journey map, se puede deslizar">
+        <img class="dibujable" id="jm-img" src="../img/casos/autodeterminacion/jm-camila.webp" width="2400" height="1282" alt="Journey map de Camila: sus momentos, cómo se siente en cada paso, qué piensa, qué hace y qué le cuesta, con los quiebres marcados en naranjo.">
+      </div>
+      <figcaption>Las fotos de los arquetipos son generadas con IA. <a id="jm-grande" href="../img/casos/autodeterminacion/jm-camila.webp" target="_blank" rel="noopener">ver en grande</a></figcaption>
+    </figure>
   </section>
 
+  <!-- 03 -->
   <section class="parte" id="quiebres" aria-labelledby="h-quiebres">
     <h2 id="h-quiebres"><span class="n">03</span> · quiebres y hallazgo</h2>
-    <p>Separé lo que hace ella, lo que hace el programa y lo que hacen docentes y otras unidades.</p>
+    <p>Ordené todo en un mapa del servicio: lo que hace el estudiante, el programa, la jefatura de docencia y los docentes. Los números naranjos son quiebres, momentos en que el estudiante queda sin saber qué pasa.</p>
+
+    <figure class="foto ancho mapa">
+      <div class="desliza" tabindex="0" role="region" aria-label="Mapa del servicio, se puede deslizar">
+        <div class="mapa-lienzo">
+          <img src="../img/casos/autodeterminacion/mapa-quiebres.webp" width="2668" height="1383" alt="Mapa del servicio de PUCV Inclusiva en tres etapas: llegadas, entrar al programa y llevarlo a la vida académica, con cinco quiebres numerados.">
+          <button class="punto-mapa" data-q="1" style="left:20.9%;top:52.8%" tabindex="-1" aria-hidden="true">1</button>
+          <button class="punto-mapa" data-q="2" style="left:39.2%;top:33.75%" tabindex="-1" aria-hidden="true">2</button>
+          <button class="punto-mapa" data-q="3" style="left:48.9%;top:33.75%" tabindex="-1" aria-hidden="true">3</button>
+          <button class="punto-mapa" data-q="4" style="left:70.6%;top:65.6%" tabindex="-1" aria-hidden="true">4</button>
+          <button class="punto-mapa" data-q="5" style="left:86.4%;top:45.7%" tabindex="-1" aria-hidden="true">5</button>
+        </div>
+      </div>
+      <figcaption><a href="../img/casos/autodeterminacion/mapa-quiebres.webp" target="_blank" rel="noopener">ver el mapa en grande</a></figcaption>
+    </figure>
+
+    <div class="quiebres">
+      <p class="etq-chica" id="q-etq">toca un quiebre para ver cómo responde la propuesta</p>
+      <div class="q-lista" role="group" aria-labelledby="q-etq">
+        <button class="q-boton" data-q="1" aria-pressed="true"><span class="num">1</span> no sabe que existe</button>
+        <button class="q-boton" data-q="2" aria-pressed="false"><span class="num">2</span> sale sin entender</button>
+        <button class="q-boton" data-q="3" aria-pressed="false"><span class="num">3</span> decide a ciegas</button>
+        <button class="q-boton" data-q="4" aria-pressed="false"><span class="num">4</span> no sabe qué llega</button>
+        <button class="q-boton" data-q="5" aria-pressed="false"><span class="num">5</span> no sabe cómo pedir</button>
+      </div>
+      <div class="q-detalle" aria-live="polite">
+        <div class="q-item" data-q="1">
+          <p class="q-que">No sabe que el programa existe.</p>
+          <p class="q-frase">“Nunca había escuchado del programa.”</p>
+          <p class="q-resp"><span class="pieza">web</span> Explica el programa y qué pasa si se declara.</p>
+        </div>
+        <div class="q-item" data-q="2" hidden>
+          <p class="q-que">Sale de la entrevista sin entender lo que acordó.</p>
+          <p class="q-frase">“Recién en la entrevista entendí de qué se trataba.”</p>
+          <p class="q-resp"><span class="pieza">soporte</span> Muestra el recorrido completo durante la entrevista.</p>
+          <p class="q-resp"><span class="pieza">web</span> Lo repasa después, a su ritmo.</p>
+        </div>
+        <div class="q-item" data-q="3" hidden>
+          <p class="q-que">Decide sin saber cómo se vive cada apoyo.</p>
+          <p class="q-frase">“Acepté lo que se parecía al colegio.”</p>
+          <p class="q-resp"><span class="pieza">soporte</span> Tarjetas con ejemplos de cada apoyo.</p>
+        </div>
+        <div class="q-item" data-q="4" hidden>
+          <p class="q-que">No sabe qué les llega a sus profes.</p>
+          <p class="q-frase">“No sé qué les llega a mis profes.”</p>
+          <p class="q-resp"><span class="pieza">soporte</span> Muestra la ficha y a quién llega.</p>
+          <p class="q-resp"><span class="pieza">web</span> Explica qué pasa con su información.</p>
+        </div>
+        <div class="q-item" data-q="5" hidden>
+          <p class="q-que">No sabe cómo ni cuándo pedir un apoyo.</p>
+          <p class="q-frase">“Tengo el ajuste, pero me da lata pedirlo.”</p>
+          <p class="q-resp"><span class="pieza">web</span> Lo explica paso a paso.</p>
+          <p class="q-resp"><span class="pieza">soporte</span> La tarjeta de tiempo y horario dice cómo se pide.</p>
+        </div>
+      </div>
+    </div>
+
     <figure class="hallazgo">
       <p class="etq">hallazgo</p>
-      <blockquote><p>El envío de sus acuerdos a los profesores pasa sin que ella lo vea; ella lo describe como algo <span class="rodea">“muy secreto”<svg aria-hidden="true" viewBox="0 0 200 60" preserveAspectRatio="none" fill="none"><path class="cr" pathLength="1" d="M26 34 C18 12 120 2 176 12 C204 18 198 46 150 54 C96 62 18 58 8 38 C2 24 34 10 70 8" stroke="#D9653F" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>.</p></blockquote>
+      <blockquote><p>El estudiante <span class="rodea">entiende el programa tarde<svg aria-hidden="true" viewBox="0 0 200 60" preserveAspectRatio="none" fill="none"><path class="cr" pathLength="1" d="M26 34 C18 12 120 2 176 12 C204 18 198 46 150 54 C96 62 18 58 8 38 C2 24 34 10 70 8" stroke="#D9653F" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>, recién cuando usa sus apoyos, y nadie le muestra qué pasa con su información.</p></blockquote>
     </figure>
-    <p>Ahí veo una oportunidad de diseño.</p>
-    <figure class="ph">mapa del sistema con sus quiebres</figure>
   </section>
 
+  <!-- 04 -->
   <section class="parte" id="diseno" aria-labelledby="h-diseno">
     <h2 id="h-diseno"><span class="n">04</span> · qué diseñé</h2>
-    <p class="por-escribir">Por escribir: las ideas para cada quiebre y cómo funciona cada una.</p>
-    <figure class="ph">ideas por quiebre</figure>
+    <p>Dos piezas que se acompañan: una para el momento de la entrevista y otra para después.</p>
+    <div class="piezas">
+      <div>
+        <h3>el soporte de acuerdos</h3>
+        <p>Un tablero impreso que se usa en la entrevista. El estudiante ve qué pasa en el semestre, da vuelta las tarjetas de apoyos una a una y marca con plumón las que le sirven. Al terminar, le saca una foto.</p>
+      </div>
+      <div>
+        <h3>la web adaptativa</h3>
+        <p>Para repasar después, a su ritmo. Antes de mostrar nada, pregunta cómo prefiere la información y se ordena según eso.</p>
+      </div>
+    </div>
+    <p class="creer mano">creer: saber qué pasa en cada paso le da más control sobre sus apoyos.</p>
   </section>
 
+  <!-- 05 -->
   <section class="parte" id="se-ve" aria-labelledby="h-se-ve">
     <h2 id="h-se-ve"><span class="n">05</span> · cómo se ve</h2>
-    <p class="por-escribir">Por escribir: cómo se avanza en el onboarding y el soporte, y para qué sirven las cartas.</p>
-    <div class="trio">
-      <figure class="ph">onboarding</figure>
-      <figure class="ph">soporte</figure>
-      <figure class="ph">cartas</figure>
+
+    <h3>la web: ajustarla en cuatro preguntas</h3>
+    <div class="onboarding" aria-roledescription="pasos" aria-label="Onboarding de la web">
+      <div class="ob-celu">
+        <img id="ob-img" src="../img/casos/autodeterminacion/onboarding-1.webp" width="708" height="1400" alt="Pantalla de bienvenida del onboarding.">
+      </div>
+      <div class="ob-texto">
+        <p class="ob-paso" id="ob-paso">paso 1 de 6</p>
+        <div aria-live="polite">
+          <p class="ob-titulo" id="ob-titulo">Bienvenida</p>
+          <p id="ob-desc">Cuatro preguntas cortas. Se pueden saltar y no pide diagnóstico.</p>
+        </div>
+        <div class="ob-puntos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="ob-botones">
+          <button class="boton" id="ob-atras" disabled>← atrás</button>
+          <button class="boton" id="ob-sig">siguiente →</button>
+        </div>
+        <p class="nota">La guié con WCAG 2.2 AA y pautas de accesibilidad cognitiva.</p>
+      </div>
     </div>
+
+    <h3>el soporte en la entrevista</h3>
+    <figure class="foto sin-desliza">
+      <img src="../img/casos/autodeterminacion/soporte.webp" width="1940" height="1228" alt="Tablero «Mis apoyos este semestre». Arriba, qué pasa este semestre: hoy acuerdas tus apoyos, tu ficha llega a tus profes, usas tus apoyos y los revisas. Abajo, cuatro tarjetas numeradas y una hoja «Lo que quiero trabajar este semestre». Tiene un código QR y la indicación de sacarle una foto al terminar.">
+      <figcaption>Arriba el recorrido del semestre; abajo las tarjetas y la hoja de metas. <a href="../img/casos/autodeterminacion/soporte.webp" target="_blank" rel="noopener">ver en grande</a></figcaption>
+    </figure>
+
+    <h3>las tarjetas</h3>
+    <p>Se dan vuelta una a la vez, en orden. Por dentro están los 15 apoyos del formulario de PUCV Inclusiva. Toca una para darla vuelta.</p>
+    <ul class="cartas">
+      <li><button class="carta" aria-pressed="false" aria-label="Tarjeta 1, presentación de la información">
+        <img class="frente" src="../img/casos/autodeterminacion/carta-1-frente.webp" width="420" height="630" alt="">
+        <img class="reverso" src="../img/casos/autodeterminacion/carta-1-reverso.webp" width="420" height="630" alt="">
+      </button>
+      <p class="sr">Apoyos: explicar las instrucciones más de una vez; instrucciones cortas y literales; apoyos visuales en clases y pruebas; formato de prueba adaptado.</p></li>
+      <li><button class="carta" aria-pressed="false" aria-label="Tarjeta 2, ejecución y expresión">
+        <img class="frente" src="../img/casos/autodeterminacion/carta-2-frente.webp" width="420" height="630" alt="">
+        <img class="reverso" src="../img/casos/autodeterminacion/carta-2-reverso.webp" width="420" height="630" alt="">
+      </button>
+      <p class="sr">Apoyos: más tiempo para ordenar ideas en pruebas orales; usar apoyos visuales al exponer; no evalúan el contacto visual; no evalúan la fluidez al hablar.</p></li>
+      <li><button class="carta" aria-pressed="false" aria-label="Tarjeta 3, entorno">
+        <img class="frente" src="../img/casos/autodeterminacion/carta-3-frente.webp" width="420" height="630" alt="">
+        <img class="reverso" src="../img/casos/autodeterminacion/carta-3-reverso.webp" width="420" height="630" alt="">
+      </button>
+      <p class="sr">Apoyos: usar juguete sensorial; salir a regularme hasta 15 minutos; usar tapones o audífonos; rendir pruebas en otro lugar; apoyo para entrar a un grupo.</p></li>
+      <li><button class="carta" aria-pressed="false" aria-label="Tarjeta 4, tiempo y horario">
+        <img class="frente" src="../img/casos/autodeterminacion/carta-4-frente.webp" width="420" height="630" alt="">
+        <img class="reverso" src="../img/casos/autodeterminacion/carta-4-reverso.webp" width="420" height="630" alt="">
+      </button>
+      <p class="sr">Apoyos: tiempo extra en las pruebas; rendir pruebas en la oficina del programa; en qué ramos.</p></li>
+    </ul>
+    <p class="nota">Los pictogramas son provisorios, para probar la impresión.</p>
   </section>
 
+  <!-- 06 -->
   <section class="parte hoy" id="hoy" aria-labelledby="h-hoy">
     <h2 id="h-hoy"><span class="n">06</span> · mirándolo hoy</h2>
-    <p class="mano cr">Lo que haría distinto, escrito a mano.</p>
+    <p class="por-escribir">Por escribir: qué haría distinto y qué falta probar con estudiantes.</p>
   </section>
 
   <nav class="siguiente" aria-label="Otros casos">
