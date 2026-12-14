@@ -31,6 +31,18 @@
   let largo = 0;
   let lista = false;
   let espera;
+  let maximo = 0;      // la línea solo crece: lo dibujado se queda
+
+  // El pincel: la línea se pinta con un trazo de crayón escaneado de Antonia (enderezado),
+  // repitiéndolo a lo largo del camino. Mientras carga, se ve la línea simple del SVG.
+  const pincel = { img: null, esc: 0.5, solape: 1.6, paso: 1, xs: null, ys: null, an: null, n: 0, hecho: 0, lienzos: [], alto: 1024 };
+  const capa = document.createElement('div');
+  capa.className = 'pincel';
+  capa.setAttribute('aria-hidden', 'true');
+  if (svg) svg.after(capa);
+  const tira = new Image();
+  tira.onload = function () { pincel.img = tira; trazar(); };
+  tira.src = 'img/dibujos/trazo-crayon.png';
 
   const f = function (n) { return n.toFixed(1); };
   const P = function (p) { return f(p[0]) + ' ' + f(p[1]); };
@@ -194,7 +206,107 @@
       if (m.el) llenables.push([m.el, parte]);
     });
     medidor.setAttribute('d', '');
+    prepararPincel(W, H);
     avanzar();
+  }
+
+  function prepararPincel(W, H) {
+    if (!pincel.img || !largo) return;
+    // puntos cada pincel.paso px a lo largo del camino (getPointAtLength es muy lento para esto)
+    const fino = aplanar(path.getAttribute('d') || '');
+    if (fino.length < 2) return;
+    const total = fino[fino.length - 1][2];
+    const n = Math.floor(total / pincel.paso) + 1;
+    const xs = new Float32Array(n), ys = new Float32Array(n), an = new Float32Array(n);
+    for (let i = 0, j = 1; i < n; i++) {
+      const s = Math.min(total, i * pincel.paso);
+      while (j < fino.length - 1 && fino[j][2] < s) j++;
+      const a = fino[j - 1], b = fino[j];
+      const t = b[2] > a[2] ? (s - a[2]) / (b[2] - a[2]) : 0;
+      xs[i] = a[0] + (b[0] - a[0]) * t; ys[i] = a[1] + (b[1] - a[1]) * t;
+    }
+    for (let i = 0; i < n; i++) {
+      const a = Math.max(0, i - 2), b = Math.min(n - 1, i + 2);
+      an[i] = Math.atan2(ys[b] - ys[a], xs[b] - xs[a]);
+    }
+    pincel.xs = xs; pincel.ys = ys; pincel.an = an; pincel.n = n; pincel.hecho = 0;
+    // lienzos en franjas, para no pedirle al navegador uno gigante
+    const dpr = Math.min(window.devicePixelRatio || 1, W > 900 ? 1.5 : 2);
+    capa.textContent = '';
+    capa.style.width = W + 'px';
+    capa.style.height = H + 'px';
+    pincel.lienzos = [];
+    for (let top = 0; top < H; top += pincel.alto) {
+      const alto = Math.min(pincel.alto, H - top);
+      const c = document.createElement('canvas');
+      c.width = Math.ceil(W * dpr); c.height = Math.ceil(alto * dpr);
+      c.style.cssText = 'position:absolute;left:0;top:' + top + 'px;width:' + W + 'px;height:' + alto + 'px';
+      const ctx = c.getContext('2d');
+      if (!ctx) { capa.textContent = ''; pincel.lienzos = []; return; }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, -top * dpr);
+      capa.appendChild(c);
+      pincel.lienzos.push({ ctx: ctx, top: top, bottom: top + alto });
+    }
+    svg.classList.add('con-pincel');
+    svg.classList.remove('cr');
+  }
+
+  // convierte el camino (solo M y C) en muchos puntitos con su largo acumulado
+  function aplanar(d) {
+    const tk = d.match(/[MC]|-?\d*\.?\d+(?:e[-+]?\d+)?/gi) || [];
+    const out = [];
+    let i = 0, x = 0, y = 0, acc = 0;
+    const num = function () { return parseFloat(tk[i++]); };
+    while (i < tk.length) {
+      const c = tk[i++];
+      if (c === 'M') { x = num(); y = num(); out.push([x, y, acc]); }
+      else if (c === 'C') {
+        const x1 = num(), y1 = num(), x2 = num(), y2 = num(), x3 = num(), y3 = num();
+        const cuerda = Math.hypot(x1 - x, y1 - y) + Math.hypot(x2 - x1, y2 - y1) + Math.hypot(x3 - x2, y3 - y2);
+        const m = Math.max(4, Math.ceil(cuerda / 3));
+        let px = x, py = y;
+        for (let k = 1; k <= m; k++) {
+          const t = k / m, u = 1 - t;
+          const qx = u * u * u * x + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t * x3;
+          const qy = u * u * u * y + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t * y3;
+          acc += Math.hypot(qx - px, qy - py);
+          out.push([qx, qy, acc]);
+          px = qx; py = qy;
+        }
+        x = x3; y = y3;
+      } else break;
+    }
+    return out;
+  }
+
+  function pintarHasta(k) {
+    if (!pincel.lienzos.length) return;
+    k = Math.min(k, pincel.n);
+    const img = pincel.img, esc = pincel.esc, TL = img.width, TH = img.height, h = TH * esc;
+    const margen = h;
+    for (let i = pincel.hecho; i < k; i++) {
+      const x = pincel.xs[i], y = pincel.ys[i];
+      const sx = ((i * pincel.paso) / esc) % TL;
+      const sw = Math.min(pincel.paso / esc * pincel.solape, TL - sx);
+      for (let j = 0; j < pincel.lienzos.length; j++) {
+        const l = pincel.lienzos[j];
+        if (y < l.top - margen || y > l.bottom + margen) continue;
+        const ctx = l.ctx;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(pincel.an[i]);
+        ctx.drawImage(img, sx, 0, sw, TH, 0, -h / 2, sw * esc, h);
+        ctx.restore();
+      }
+    }
+    pincel.hecho = Math.max(pincel.hecho, k);
+  }
+
+  function mostrar(parte) {
+    maximo = Math.max(maximo, parte);
+    path.style.strokeDashoffset = largo * (1 - maximo);
+    if (pincel.lienzos.length) pintarHasta(Math.ceil(maximo * (pincel.n - 1)) + 1);
+    llenar(maximo);
   }
 
   function parteEn(y) {
@@ -213,13 +325,12 @@
   // La línea se dibuja hasta un poco más abajo de la mitad de la pantalla.
   function avanzar() {
     if (!anclas.length) return;
-    if (sinMovimiento.matches) { path.style.strokeDashoffset = 0; llenar(1); return; }
-    if (!lista) { path.style.strokeDashoffset = largo; llenar(0); return; }
+    if (sinMovimiento.matches) { mostrar(1); return; }
+    if (!lista) { mostrar(0); return; }
     let parte = parteEn(-pagina.getBoundingClientRect().top + innerHeight * 0.62);
     // al llegar al final de la página la línea termina en la flor
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) parte = 1;
-    path.style.strokeDashoffset = largo * (1 - parte);
-    llenar(parte);
+    mostrar(parte);
   }
 
   function esperarHistoria() {

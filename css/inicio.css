@@ -105,6 +105,8 @@
 /* ---------- recorrido ---------- */
 .pagina { position: relative; }
 .trazo { position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; overflow: visible; }
+.pincel { position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; }
+.trazo.con-pincel .linea-trazo { visibility: hidden; }
 
 .recorrido { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 130px 40px 40px; }
 
