@@ -28,10 +28,7 @@
 
 
 <nav class="riel" aria-label="etapas del caso" hidden>
-  <svg class="riel-linea" aria-hidden="true" viewBox="0 0 24 400" preserveAspectRatio="none" fill="none">
-    <path class="riel-base" d="M12 4 C9 60 15 120 11 180 C8 240 15 300 12 396" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-    <path class="riel-lleno cr" d="M12 4 C9 60 15 120 11 180 C8 240 15 300 12 396" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-  </svg>
+  <div class="riel-linea" aria-hidden="true"><i class="riel-base"></i><i class="riel-lleno"></i></div>
   <ol>
     <li><a href="#partida"><b>1.</b> <span>punto de partida</span></a></li>
     <li><a href="#quienes"><b>2.</b> <span>quiénes son</span></a></li>
@@ -121,7 +118,13 @@
     <p>Con ellas armé dos arquetipos de estudiantes del programa y uno de contexto. Cada uno tiene su journey map.</p>
     <p class="como-leer"><span class="etq-chica">cómo leer los journey maps</span>La línea de arriba muestra cómo se siente en cada paso. Los números naranjos son quiebres: momentos en que no sabe qué pasa.</p>
 
-    <article class="persona" aria-labelledby="n-camila">
+    <div class="arq-tabs" role="tablist" aria-label="arquetipos" hidden>
+      <button type="button" role="tab" id="tab-camila" aria-controls="arq-camila" aria-selected="true"><img src="../img/casos/autodeterminacion/retrato-camila.webp" alt="" width="56" height="56"><span><span class="etq-chica">arquetipo 1</span><strong>Camila</strong><span class="arq-d">llega durante la carrera</span></span></button>
+      <button type="button" role="tab" id="tab-matias" aria-controls="arq-matias" aria-selected="false" tabindex="-1"><img src="../img/casos/autodeterminacion/retrato-matias.webp" alt="" width="56" height="56"><span><span class="etq-chica">arquetipo 2</span><strong>Matías</strong><span class="arq-d">entra desde el primer año</span></span></button>
+      <button type="button" role="tab" id="tab-tomas" aria-controls="arq-tomas" aria-selected="false" tabindex="-1"><img src="../img/casos/autodeterminacion/retrato-tomas.webp" alt="" width="56" height="56"><span><span class="etq-chica">arquetipo de contexto</span><strong>Tomás</strong><span class="arq-d">no llega a entrar</span></span></button>
+    </div>
+
+    <article class="persona" id="arq-camila" aria-labelledby="n-camila">
       <div class="persona-cabeza">
         <img class="retrato" src="../img/casos/autodeterminacion/retrato-camila.webp" width="500" height="600" alt="Retrato de Camila, estudiante de arquitectura, dibujando en su mesa de taller.">
         <div>
@@ -135,7 +138,7 @@
         <div><p class="etq-chica">le cuesta</p><ul><li>Pedir ayuda y contar su condición.</li><li>No saber qué les llegó a sus profes.</li></ul></div>
         <div><p class="etq-chica">necesita</p><ul><li>Saber qué puede pedir y si le corresponde.</li><li>Ejemplos de apoyos para su carrera.</li></ul></div>
       </div>
-      <figure class="video ancho jm">
+      <figure class="video ancho">
         <div class="desliza" tabindex="0" role="region" aria-label="Journey map de Camila, se puede deslizar">
           <video muted loop playsinline preload="none" poster="../img/casos/autodeterminacion/jm-camila-inicio.webp" data-fin="../img/casos/autodeterminacion/jm-camila-fin.webp" width="1920" height="936" aria-label="Journey map de Camila que se va dibujando: sus pasos, cómo se siente, qué piensa, qué hace y qué le cuesta, con los quiebres en naranjo.">
             <source src="../img/casos/autodeterminacion/jm-camila.mp4" type="video/mp4">
@@ -145,7 +148,7 @@
       </figure>
     </article>
 
-    <article class="persona" aria-labelledby="n-matias">
+    <article class="persona" id="arq-matias" aria-labelledby="n-matias">
       <div class="persona-cabeza">
         <img class="retrato" src="../img/casos/autodeterminacion/retrato-matias.webp" width="500" height="600" alt="Retrato de Matías con una carpeta, en el stand del programa durante la matrícula.">
         <div>
@@ -159,7 +162,7 @@
         <div><p class="etq-chica">le cuesta</p><ul><li>Pasar de lo que tenía en el colegio a lo que da la universidad.</li><li>No sabe cómo llega la ficha a los profes.</li></ul></div>
         <div><p class="etq-chica">necesita</p><ul><li>Saber qué puede dar la universidad y qué no.</li><li>Decidir él, no su familia.</li></ul></div>
       </div>
-      <figure class="video ancho jm">
+      <figure class="video ancho">
         <div class="desliza" tabindex="0" role="region" aria-label="Journey map de Matías, se puede deslizar">
           <video muted loop playsinline preload="none" poster="../img/casos/autodeterminacion/jm-matias-inicio.webp" data-fin="../img/casos/autodeterminacion/jm-matias-fin.webp" width="1920" height="936" aria-label="Journey map de Matías que se va dibujando: sus pasos, cómo se siente, qué piensa, qué hace y qué le cuesta, con los quiebres en naranjo.">
             <source src="../img/casos/autodeterminacion/jm-matias.mp4" type="video/mp4">
@@ -169,7 +172,7 @@
       </figure>
     </article>
 
-    <article class="persona contexto" aria-labelledby="n-tomas">
+    <article class="persona contexto" id="arq-tomas" aria-labelledby="n-tomas">
       <div class="persona-cabeza">
         <img class="retrato" src="../img/casos/autodeterminacion/retrato-tomas.webp" width="500" height="600" alt="Retrato de Tomás con mochila, en un pasillo de la universidad con Valparaíso de fondo.">
         <div>
@@ -184,7 +187,7 @@
         <div><p class="etq-chica">le ayudaría</p><ul><li>Ver qué pasa si se declara y quién se entera.</li><li>Una sección para revisar solo, antes de entrar.</li></ul></div>
       </div>
       <p class="nota">No es el foco del proyecto, pero existe: entrevisté a un estudiante así. La propuesta resuelve parte de lo que vive.</p>
-      <figure class="video ancho angosto jm">
+      <figure class="video ancho">
         <div class="desliza" tabindex="0" role="region" aria-label="Journey map de Tomás, se puede deslizar">
           <video muted loop playsinline preload="none" poster="../img/casos/autodeterminacion/jm-tomas-inicio.webp" data-fin="../img/casos/autodeterminacion/jm-tomas-fin.webp" width="1560" height="1244" aria-label="Journey map de Tomás que se va dibujando: antes, lo descubre, lo deja para después, duda si declarar y sigue afuera.">
             <source src="../img/casos/autodeterminacion/jm-tomas.mp4" type="video/mp4">
@@ -306,7 +309,7 @@
 
     <h3>el soporte en la entrevista</h3>
     <p>Es un tablero impreso. Arriba muestra qué pasa en el semestre. Abajo van las tarjetas de apoyos y una hoja para escribir una meta.</p>
-    <figure class="video">
+    <figure class="video ancho">
       <video muted loop playsinline preload="none" poster="../img/casos/autodeterminacion/soporte-inicio.webp" data-fin="../img/casos/autodeterminacion/soporte-fin.webp" width="1800" height="1140" aria-label="El tablero «Mis apoyos este semestre»: las tarjetas se dan vuelta una a una, se marcan los apoyos con plumón y se escribe una meta.">
         <source src="../img/casos/autodeterminacion/soporte.mp4" type="video/mp4">
       </video>

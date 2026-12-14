@@ -106,6 +106,37 @@
       c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
     });
   });
+  // ---------- pestañas de arquetipos ----------
+  const tablist = document.querySelector('.arq-tabs');
+  if (tablist) {
+    const tabs = Array.from(tablist.querySelectorAll('[role=tab]'));
+    const paneles = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+    paneles.forEach(function (p, i) { p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', tabs[i].id); p.tabIndex = -1; });
+    function elegir(i, foco) {
+      tabs.forEach(function (t, k) {
+        const si = k === i;
+        t.setAttribute('aria-selected', si ? 'true' : 'false');
+        t.tabIndex = si ? 0 : -1;
+        paneles[k].hidden = !si;
+        if (!si) paneles[k].querySelectorAll('video').forEach(function (v) { v.pause(); });
+      });
+      if (foco) tabs[i].focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { elegir(i, false); });
+      t.addEventListener('keydown', function (e) {
+        let n = null;
+        if (e.key === 'ArrowRight') n = (i + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') n = 0;
+        else if (e.key === 'End') n = tabs.length - 1;
+        if (n !== null) { e.preventDefault(); elegir(n, true); }
+      });
+    });
+    tablist.hidden = false;
+    elegir(0, false);
+  }
+
   // ---------- riel de etapas (izquierda) ----------
   const riel = document.querySelector('.riel');
   if (riel) {
