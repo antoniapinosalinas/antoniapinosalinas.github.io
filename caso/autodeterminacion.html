@@ -27,6 +27,29 @@
 </header>
 
 
+<nav class="riel" aria-label="etapas del caso" hidden>
+  <svg class="riel-linea" aria-hidden="true" viewBox="0 0 24 400" preserveAspectRatio="none" fill="none">
+    <path class="riel-base" d="M12 4 C9 60 15 120 11 180 C8 240 15 300 12 396" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+    <path class="riel-lleno cr" d="M12 4 C9 60 15 120 11 180 C8 240 15 300 12 396" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+  </svg>
+  <ol>
+    <li><a href="#partida"><span>punto de partida</span></a></li>
+    <li><a href="#quienes"><span>quiénes son</span></a></li>
+    <li><a href="#quiebres"><span>dónde se rompe</span></a></li>
+    <li><a href="#diseno"><span>qué diseñé</span></a></li>
+    <li><a href="#se-ve"><span>cómo se ve</span></a></li>
+  </ol>
+  <p class="riel-quedan" aria-hidden="true"></p>
+</nav>
+
+<dialog class="lupa" aria-label="imagen en grande">
+  <div class="lupa-barra">
+    <button type="button" class="lupa-zoom" aria-pressed="false">acercar</button>
+    <button type="button" class="lupa-cerrar">cerrar</button>
+  </div>
+  <div class="lupa-marco" tabindex="0"><img alt=""></div>
+</dialog>
+
 <main class="articulo" id="contenido">
   <p class="borrador">Borrador: textos por revisar.</p>
   <p class="eyebrow">proyecto de título 2026, sobre autodeterminación y apoyos universitarios</p>
@@ -112,13 +135,13 @@
         <div><p class="etq-chica">le cuesta</p><ul><li>Pedir ayuda y contar su condición.</li><li>No saber qué les llegó a sus profes.</li></ul></div>
         <div><p class="etq-chica">necesita</p><ul><li>Saber qué puede pedir y si le corresponde.</li><li>Ejemplos de apoyos para su carrera.</li></ul></div>
       </div>
-      <figure class="video ancho">
+      <figure class="video ancho jm">
         <div class="desliza" tabindex="0" role="region" aria-label="Journey map de Camila, se puede deslizar">
           <video muted loop playsinline preload="none" poster="../img/casos/autodeterminacion/jm-camila-inicio.webp" data-fin="../img/casos/autodeterminacion/jm-camila-fin.webp" width="1920" height="1026" aria-label="Journey map de Camila que se va dibujando: sus pasos, cómo se siente, qué piensa, qué hace y qué le cuesta, con los quiebres en naranjo.">
             <source src="../img/casos/autodeterminacion/jm-camila.mp4" type="video/mp4">
           </video>
         </div>
-        <figcaption><button class="pausa" type="button">pausar</button> Journey map de Camila. <a href="../img/casos/autodeterminacion/jm-camila-fin.webp" target="_blank" rel="noopener">ver en grande</a></figcaption>
+        <figcaption><button class="pausa" type="button">pausar</button> Journey map de Camila. <a class="ver-grande" href="../img/casos/autodeterminacion/jm-camila-grande.webp" data-alt="Journey map de Camila, completo.">ver en grande</a></figcaption>
       </figure>
     </article>
 
@@ -136,13 +159,13 @@
         <div><p class="etq-chica">le cuesta</p><ul><li>Pasar de lo que tenía en el colegio a lo que da la universidad.</li><li>No sabe cómo llega la ficha a los profes.</li></ul></div>
         <div><p class="etq-chica">necesita</p><ul><li>Saber qué puede dar la universidad y qué no.</li><li>Decidir él, no su familia.</li></ul></div>
       </div>
-      <figure class="video ancho">
+      <figure class="video ancho jm">
         <div class="desliza" tabindex="0" role="region" aria-label="Journey map de Matías, se puede deslizar">
           <video muted loop playsinline preload="none" poster="../img/casos/autodeterminacion/jm-matias-inicio.webp" data-fin="../img/casos/autodeterminacion/jm-matias-fin.webp" width="1920" height="1026" aria-label="Journey map de Matías que se va dibujando: sus pasos, cómo se siente, qué piensa, qué hace y qué le cuesta, con los quiebres en naranjo.">
             <source src="../img/casos/autodeterminacion/jm-matias.mp4" type="video/mp4">
           </video>
         </div>
-        <figcaption><button class="pausa" type="button">pausar</button> Journey map de Matías. <a href="../img/casos/autodeterminacion/jm-matias-fin.webp" target="_blank" rel="noopener">ver en grande</a></figcaption>
+        <figcaption><button class="pausa" type="button">pausar</button> Journey map de Matías. <a class="ver-grande" href="../img/casos/autodeterminacion/jm-matias-grande.webp" data-alt="Journey map de Matías, completo.">ver en grande</a></figcaption>
       </figure>
     </article>
 
@@ -161,13 +184,13 @@
         <div><p class="etq-chica">le ayudaría</p><ul><li>Ver qué pasa si se declara y quién se entera.</li><li>Una sección para revisar solo, antes de entrar.</li></ul></div>
       </div>
       <p class="nota">No es el foco del proyecto, pero existe: entrevisté a un estudiante así. La propuesta resuelve parte de lo que vive.</p>
-      <figure class="video ancho angosto">
+      <figure class="video ancho angosto jm">
         <div class="desliza" tabindex="0" role="region" aria-label="Journey map de Tomás, se puede deslizar">
           <video muted loop playsinline preload="none" poster="../img/casos/autodeterminacion/jm-tomas-inicio.webp" data-fin="../img/casos/autodeterminacion/jm-tomas-fin.webp" width="1560" height="1370" aria-label="Journey map de Tomás que se va dibujando: antes, lo descubre, lo deja para después, duda si declarar y sigue afuera.">
             <source src="../img/casos/autodeterminacion/jm-tomas.mp4" type="video/mp4">
           </video>
         </div>
-        <figcaption><button class="pausa" type="button">pausar</button> Journey map de Tomás. <a href="../img/casos/autodeterminacion/jm-tomas-fin.webp" target="_blank" rel="noopener">ver en grande</a></figcaption>
+        <figcaption><button class="pausa" type="button">pausar</button> Journey map de Tomás. <a class="ver-grande" href="../img/casos/autodeterminacion/jm-tomas-grande.webp" data-alt="Journey map de Tomás, completo.">ver en grande</a></figcaption>
       </figure>
     </article>
     <p class="nota">Las fotos de los arquetipos son generadas con IA: no son personas reales.</p>
@@ -185,7 +208,7 @@
           <source src="../img/casos/autodeterminacion/mapa.mp4" type="video/mp4">
         </video>
       </div>
-      <figcaption><button class="pausa" type="button">pausar</button> Mapa del servicio con los quiebres. <a href="../img/casos/autodeterminacion/mapa-fin.webp" target="_blank" rel="noopener">ver en grande</a></figcaption>
+      <figcaption><button class="pausa" type="button">pausar</button> Mapa del servicio con los quiebres. <a class="ver-grande" href="../img/casos/autodeterminacion/mapa-grande.webp" data-alt="Mapa del servicio con los quiebres, completo.">ver en grande</a></figcaption>
     </figure>
 
     <div class="quiebres">
@@ -240,13 +263,18 @@
     <h2 id="h-diseno">qué diseñé<svg class="subraya" aria-hidden="true" viewBox="0 0 300 16" preserveAspectRatio="none" fill="none"><path class="cr" d="M4 10 C60 4 140 3 200 7 C240 9 270 8 296 5" stroke="#D9653F" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></h2>
     <p class="idea">Un sistema híbrido: una pieza física para la entrevista y una web para el resto del tiempo.</p>
 
-    <ol class="recorrido">
-      <li><span class="cuando">antes de entrar</span><span class="pieza">web</span><span class="que">Conoce el programa y qué pasa si se declara.</span></li>
-      <li><span class="cuando">en la entrevista</span><span class="pieza">soporte</span><span class="que">Entiende y acuerda sus apoyos. Se lleva una foto del tablero.</span></li>
-      <li><span class="cuando">durante el semestre</span><span class="pieza">web</span><span class="que">Revisa cómo y cuándo pedir cada apoyo.</span></li>
-      <li><span class="cuando">al revisar el semestre</span><span class="pieza">soporte</span><span class="que">Ajusta lo que acordó, con el mismo tablero.</span></li>
+    <figure class="video ancho">
+      <video muted loop playsinline preload="none" poster="../img/casos/autodeterminacion/hibrido-fin.webp" data-fin="../img/casos/autodeterminacion/hibrido-fin.webp" width="1760" height="740" aria-describedby="hibrido-pasos">
+        <source src="../img/casos/autodeterminacion/hibrido.mp4" type="video/mp4">
+      </video>
+      <figcaption><button class="pausa" type="button">pausar</button> El sistema en el tiempo: los pasos 2 a 4 se repiten cada semestre.</figcaption>
+    </figure>
+    <ol class="sr" id="hibrido-pasos">
+      <li>Antes de entrar, en la web: conoce el programa y qué pasa si se declara.</li>
+      <li>En la entrevista de ingreso, con el soporte de acuerdos: comprende y acuerda sus apoyos, y se lleva una foto del soporte.</li>
+      <li>Durante el semestre, en la web: revisa cómo y cuándo pedir cada apoyo.</li>
+      <li>En la revisión de cada semestre, con el soporte: ajusta lo que acordó.</li>
     </ol>
-    <p class="nota">Los pasos 2 a 4 se repiten cada semestre.</p>
 
     <p class="creer mano">creer: saber qué pasa en cada paso le da más control sobre sus apoyos.</p>
   </section>

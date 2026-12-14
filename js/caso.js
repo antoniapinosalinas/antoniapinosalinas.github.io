@@ -106,4 +106,74 @@
       c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
     });
   });
+  // ---------- riel de etapas (izquierda) ----------
+  const riel = document.querySelector('.riel');
+  if (riel) {
+    const links = Array.from(riel.querySelectorAll('a'));
+    const secciones = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+    const quedan = riel.querySelector('.riel-quedan');
+    riel.hidden = false;
+    let pendiente = false;
+    function actualizar() {
+      pendiente = false;
+      const ref = window.innerHeight * 0.4;
+      const tops = secciones.map(function (s) { return s.getBoundingClientRect().top - ref; });
+      let i = -1;
+      tops.forEach(function (t, k) { if (t <= 0) i = k; });
+      riel.classList.toggle('ver', i >= 0);
+      let lleno = 0;
+      if (i >= 0) {
+        if (i < secciones.length - 1) {
+          const tramo = tops[i + 1] - tops[i];
+          lleno = (i + Math.min(1, Math.max(0, -tops[i] / tramo))) / (secciones.length - 1);
+        } else lleno = 1;
+      }
+      riel.style.setProperty('--lleno', (lleno * 100).toFixed(1) + '%');
+      links.forEach(function (a, k) {
+        if (k === i) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current');
+        a.parentNode.classList.toggle('hecha', k < i);
+      });
+      const faltan = secciones.length - 1 - i;
+      quedan.textContent = i < 0 ? '' : faltan === 0 ? 'última etapa' : faltan === 1 ? 'queda 1 etapa' : 'quedan ' + faltan + ' etapas';
+    }
+    window.addEventListener('scroll', function () { if (!pendiente) { pendiente = true; requestAnimationFrame(actualizar); } }, { passive: true });
+    window.addEventListener('resize', actualizar);
+    actualizar();
+  }
+
+  // ---------- ver en grande ----------
+  const lupa = document.querySelector('.lupa');
+  if (lupa && lupa.showModal) {
+    const img = lupa.querySelector('img');
+    const zoom = lupa.querySelector('.lupa-zoom');
+    const marco = lupa.querySelector('.lupa-marco');
+    let opener = null;
+    document.querySelectorAll('.ver-grande').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        opener = a;
+        img.src = a.getAttribute('href');
+        img.alt = a.dataset.alt || '';
+        lupa.classList.remove('cerca');
+        zoom.setAttribute('aria-pressed', 'false');
+        zoom.textContent = 'acercar';
+        lupa.showModal();
+        marco.scrollTo(0, 0);
+        marco.focus();
+      });
+    });
+    zoom.addEventListener('click', function () {
+      const cerca = !lupa.classList.contains('cerca');
+      // mantener el centro de lo que se está mirando
+      const cx = (marco.scrollLeft + marco.clientWidth / 2) / marco.scrollWidth;
+      const cy = (marco.scrollTop + marco.clientHeight / 2) / marco.scrollHeight;
+      lupa.classList.toggle('cerca', cerca);
+      zoom.setAttribute('aria-pressed', cerca ? 'true' : 'false');
+      zoom.textContent = cerca ? 'alejar' : 'acercar';
+      marco.scrollTo(cx * marco.scrollWidth - marco.clientWidth / 2, cy * marco.scrollHeight - marco.clientHeight / 2);
+    });
+    lupa.querySelector('.lupa-cerrar').addEventListener('click', function () { lupa.close(); });
+    lupa.addEventListener('click', function (e) { if (e.target === lupa) lupa.close(); });
+    lupa.addEventListener('close', function () { img.removeAttribute('src'); if (opener) opener.focus(); });
+  }
 })();
