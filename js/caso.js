@@ -1,153 +1,63 @@
-// Píldora flotante: muestra en qué parte del caso vas y deja saltar a cualquier parte.
-(function () {
-  const pildora = document.querySelector('.pildora');
-  if (!pildora) return;
-  const partes = Array.from(document.querySelectorAll('.parte'));
-  const items = Array.from(pildora.querySelectorAll('.puntos li'));
-  const avance = pildora.querySelector('.puntos');
-  const actual = pildora.querySelector('.actual');
-  const cuenta = pildora.querySelector('.cuenta');
-  const corta = pildora.querySelector('.corta');
-  const total = partes.length;
-  let antes = -2;
-
-  function nombre(i) {
-    const h = partes[i].querySelector('h2');
-    return h ? h.textContent.trim() : '';
-  }
-
-  function revisar() {
-    const linea = innerHeight * 0.45;
-    let i = -1;
-    partes.forEach(function (p, n) { if (p.getBoundingClientRect().top <= linea) i = n; });
-    // al llegar al final, la última parte queda marcada
-    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) i = total - 1;
-    if (i === antes) return;
-    antes = i;
-
-    pildora.classList.toggle('ver', i >= 0);
-    items.forEach(function (li, n) {
-      li.classList.toggle('hecho', n < i);
-      li.classList.toggle('aqui', n === i);
-      const a = li.querySelector('a');
-      if (n === i) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current');
-    });
-    if (i >= 0) {
-      actual.textContent = nombre(i);
-      cuenta.textContent = (i + 1) + ' de ' + total;
-      corta.textContent = (i + 1) + '/' + total;
-      const a0 = items[0].querySelector('a');
-      const ai = items[i].querySelector('a');
-      const largo = (ai.getBoundingClientRect().left - a0.getBoundingClientRect().left);
-      avance.style.setProperty('--avance', Math.max(0, largo) + 'px');
-    }
-  }
-
-  let pendiente = false;
-  function pedir() {
-    if (pendiente) return;
-    pendiente = true;
-    requestAnimationFrame(function () { pendiente = false; revisar(); });
-  }
-  addEventListener('scroll', pedir, { passive: true });
-  addEventListener('resize', function () { antes = -2; pedir(); });
-  revisar();
-
-  // la parte clave del hallazgo se rodea a mano al llegar a ella
-  const rodeos = document.querySelectorAll('.rodea');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -25% 0px' });
-    rodeos.forEach(function (r) { io.observe(r); });
-  } else {
-    rodeos.forEach(function (r) { r.classList.add('visible'); });
-  }
-})();
-
-// Piezas del caso: arquetipos en pestañas, mapa con quiebres, onboarding paso a paso y tarjetas que se dan vuelta.
+// Página de caso: videos en loop que se pueden pausar, quiebres que se eligen,
+// onboarding paso a paso, tarjetas que se dan vuelta y trazos a mano que se dibujan al llegar.
 (function () {
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hayIO = 'IntersectionObserver' in window;
   const base = '../img/casos/autodeterminacion/';
 
-  // una imagen "se dibuja" de izquierda a derecha cuando aparece en pantalla
-  function dibujar(img) {
-    if (quieto) return;
-    img.classList.remove('dibujar');
-    void img.offsetWidth; // reinicia la animación
-    img.classList.add('dibujar');
-  }
-
-  // ---------- arquetipos ----------
-  const tabs = Array.from(document.querySelectorAll('.pestanas [role="tab"]'));
-  const jm = document.getElementById('jm-img');
-  const jmGrande = document.getElementById('jm-grande');
-  const mapas = {
-    camila: { src: 'jm-camila.webp', w: 2400, h: 1282, alt: 'Journey map de Camila: sus momentos, cómo se siente en cada paso, qué piensa, qué hace y qué le cuesta, con los quiebres marcados en naranjo.' },
-    matias: { src: 'jm-matias.webp', w: 2400, h: 1282, alt: 'Journey map de Matías: sus momentos, cómo se siente en cada paso, qué piensa, qué hace y qué le cuesta, con los quiebres marcados en naranjo.' },
-    tomas: { src: 'jm-tomas.webp', w: 1812, h: 1594, alt: 'Journey map de Tomás: antes de acercarse, lo descubre, lo deja para después, duda si declarar y sigue afuera, con lo que le cuesta y las oportunidades.' }
-  };
-  // se cargan antes para que el cambio sea inmediato
-  Object.keys(mapas).forEach(function (k) { const i = new Image(); i.src = base + mapas[k].src; });
-
-  function elegir(tab, foco) {
-    tabs.forEach(function (t) {
-      const si = t === tab;
-      t.setAttribute('aria-selected', si ? 'true' : 'false');
-      t.tabIndex = si ? 0 : -1;
-      document.getElementById(t.getAttribute('aria-controls')).hidden = !si;
-    });
-    if (foco) tab.focus();
-    const m = mapas[tab.id.slice(2)];
-    if (jm && m) {
-      jm.src = base + m.src; jm.width = m.w; jm.height = m.h; jm.alt = m.alt;
-      jmGrande.href = base + m.src;
-      dibujar(jm);
-    }
-  }
-  tabs.forEach(function (t, n) {
-    t.addEventListener('click', function () { elegir(t, false); });
-    t.addEventListener('keydown', function (e) {
-      let i = null;
-      if (e.key === 'ArrowRight') i = (n + 1) % tabs.length;
-      else if (e.key === 'ArrowLeft') i = (n - 1 + tabs.length) % tabs.length;
-      else if (e.key === 'Home') i = 0;
-      else if (e.key === 'End') i = tabs.length - 1;
-      if (i === null) return;
-      e.preventDefault();
-      elegir(tabs[i], true);
-    });
-  });
-
-  if (jm && 'IntersectionObserver' in window && !quieto) {
-    jm.style.clipPath = 'inset(0 100% 0 0)';
+  // ---------- trazos a mano (subrayado de cada etapa y la frase rodeada) ----------
+  const trazos = document.querySelectorAll('.parte h2, .rodea');
+  if (hayIO && !quieto) {
     const io = new IntersectionObserver(function (es) {
-      if (es[0].isIntersecting) { jm.style.clipPath = ''; dibujar(jm); io.disconnect(); }
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -20% 0px' });
-    io.observe(jm);
+    trazos.forEach(function (t) { io.observe(t); });
+  } else {
+    trazos.forEach(function (t) { t.classList.add('visible'); });
   }
 
-  // ---------- quiebres del mapa ----------
+  // ---------- videos ----------
+  // Corren en loop solo mientras se ven. Con "reducir movimiento" quedan quietos en el último cuadro.
+  document.querySelectorAll('figure.video').forEach(function (fig) {
+    const v = fig.querySelector('video');
+    const b = fig.querySelector('.pausa');
+    if (!v || !b) return;
+    let pausadoAMano = quieto;
+    let enPantalla = false;
+    if (quieto) { v.poster = v.dataset.fin; v.removeAttribute('loop'); }
+    function rotulo() { b.textContent = v.paused ? 'reproducir' : 'pausar'; }
+    function seguir() {
+      if (enPantalla && !pausadoAMano) {
+        const p = v.play(); if (p && p.catch) p.catch(function () {});
+      } else if (!v.paused) v.pause();
+    }
+    v.addEventListener('play', rotulo);
+    v.addEventListener('pause', rotulo);
+    b.addEventListener('click', function () {
+      pausadoAMano = !v.paused;
+      if (v.paused) { if (quieto) v.loop = true; v.play(); } else v.pause();
+    });
+    if (hayIO) {
+      new IntersectionObserver(function (es) {
+        enPantalla = es[0].isIntersecting;
+        if (enPantalla && v.preload === 'none') v.preload = 'auto';
+        seguir();
+      }, { threshold: 0.25 }).observe(v);
+    } else { enPantalla = true; seguir(); }
+    rotulo();
+  });
+
+  // ---------- quiebres ----------
+  const qLista = document.querySelector('.q-lista');
   const qBotones = Array.from(document.querySelectorAll('.q-boton'));
-  const qPuntos = Array.from(document.querySelectorAll('.punto-mapa'));
   const qItems = Array.from(document.querySelectorAll('.q-item'));
-  function quiebre(q) {
-    qBotones.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.q === q ? 'true' : 'false'); });
-    qPuntos.forEach(function (p) { p.classList.toggle('activo', p.dataset.q === q); });
-    qItems.forEach(function (it) { it.hidden = it.dataset.q !== q; });
-  }
-  qBotones.forEach(function (b) { b.addEventListener('click', function () { quiebre(b.dataset.q); }); });
-  qPuntos.forEach(function (p) {
-    p.addEventListener('click', function () {
-      quiebre(p.dataset.q);
-      const b = qBotones.find(function (x) { return x.dataset.q === p.dataset.q; });
-      // en celular el detalle queda bajo el mapa: se acerca para que se vea
-      const d = document.querySelector('.q-detalle');
-      if (d && d.getBoundingClientRect().top > innerHeight - 120) d.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'nearest' });
-      if (b) b.blur();
+  qBotones.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (qLista) qLista.classList.remove('llaman');
+      qBotones.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      qItems.forEach(function (it) { it.hidden = it.dataset.q !== b.dataset.q; });
     });
   });
-  if (qBotones.length) quiebre('1');
 
   // ---------- onboarding ----------
   const pasos = [
@@ -189,8 +99,10 @@
   }
 
   // ---------- tarjetas ----------
+  const cartas = document.querySelector('.cartas');
   document.querySelectorAll('.carta').forEach(function (c) {
     c.addEventListener('click', function () {
+      if (cartas) cartas.classList.remove('llaman');
       c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
     });
   });
