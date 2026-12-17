@@ -77,6 +77,42 @@
     });
   });
 
+  // ---------- journey paso a paso ----------
+  document.querySelectorAll('.recorre').forEach(function (fig) {
+    const pasos = Array.from(fig.querySelectorAll('.jp-paso'));
+    const foco = fig.querySelector('.jp-foco');
+    const atras = fig.querySelector('.jp-atras');
+    const sig = fig.querySelector('.jp-sig');
+    const donde = fig.querySelector('.jp-donde');
+    const n = pasos.length;
+    let i = -1;
+    function ir(k) {
+      const conFoco = document.activeElement;
+      i = Math.max(-1, Math.min(n - 1, k));
+      fig.classList.toggle('activo', i >= 0);
+      pasos.forEach(function (p, j) { p.hidden = j !== i; });
+      if (i >= 0) {
+        // columnas del journey: parten en x 324 y miden 312 (en un ancho de 3186)
+        foco.style.left = ((324 + 312 * i) / 3186 * 100).toFixed(2) + '%';
+        donde.textContent = 'paso ' + (i + 1) + ' de ' + n + ': ' + pasos[i].querySelector('h4').textContent;
+        sig.textContent = i === n - 1 ? 'ver todo de nuevo' : 'siguiente →';
+      } else {
+        donde.textContent = n + ' pasos, de antes a retomar';
+        sig.textContent = 'recorrer paso a paso →';
+      }
+      atras.disabled = i < 0;
+      if (conFoco === atras && atras.disabled) sig.focus();
+    }
+    sig.addEventListener('click', function () { ir(i === n - 1 ? -1 : i + 1); });
+    atras.addEventListener('click', function () { ir(i - 1); });
+    fig.addEventListener('keydown', function (e) {
+      if (e.target.closest('.jp-control') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+        e.preventDefault(); ir(i + (e.key === 'ArrowRight' ? 1 : -1));
+      }
+    });
+    ir(-1);
+  });
+
   // ---------- quiebres ----------
   const qLista = document.querySelector('.q-lista');
   const qBotones = Array.from(document.querySelectorAll('.q-boton'));

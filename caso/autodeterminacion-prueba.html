@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema híbrido para decidir los apoyos | Antonia Pino</title>
+<meta name="description" content="Proyecto de título: un soporte para la entrevista y una web adaptativa para que estudiantes autistas entiendan, decidan, usen y ajusten sus apoyos universitarios.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Inter:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="../img/dibujos/cara-5-feliz.png?v=9" type="image/png">
+<link rel="stylesheet" href="../css/base.css?v=9">
+<link rel="stylesheet" href="../css/caso.css?v=9">
+<script>document.documentElement.classList.add('js');</script>
+<script src="../js/caso.js?v=9" defer></script>
+</head>
+<body style="--c:#D9653F">
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+<filter id="cr1" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="2" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="3" xChannelSelector="R" yChannelSelector="G" result="r"/><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="5" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.4 0 0 0 1.35" result="ga"/><feComposite in="r" in2="ga" operator="in"/></filter>
+</defs></svg>
+
+<a class="saltar" href="#contenido">saltar al contenido</a>
+
+<header class="top caso-top">
+  <a class="firma" href="../"><span class="flecha" aria-hidden="true">←</span><img src="../img/dibujos/nombre-antonia-pino.png?v=9" width="440" height="80" alt="Antonia Pino,"><span class="firma-dice">volver al inicio</span></a>
+</header>
+
+
+<nav class="riel" aria-label="etapas del caso" hidden>
+  <div class="riel-linea" aria-hidden="true"><i class="riel-base"></i><i class="riel-lleno"></i></div>
+  <ol>
+    <li><a href="#partida"><b>1.</b> <span>punto de partida</span></a></li>
+    <li><a href="#quienes"><b>2.</b> <span>quiénes son</span></a></li>
+    <li><a href="#quiebres"><b>3.</b> <span>dónde se rompe</span></a></li>
+    <li><a href="#diseno"><b>4.</b> <span>qué diseñé</span></a></li>
+    <li><a href="#se-ve"><b>5.</b> <span>cómo se ve</span></a></li>
+  </ol>
+  <p class="riel-quedan" aria-hidden="true"></p>
+</nav>
+
+<dialog class="lupa" aria-label="imagen en grande">
+  <div class="lupa-barra">
+    <button type="button" class="lupa-zoom" aria-pressed="false">acercar</button>
+    <button type="button" class="lupa-cerrar">cerrar</button>
+  </div>
+  <div class="lupa-marco" tabindex="0"><img alt=""></div>
+</dialog>
+
+<main class="articulo" id="contenido">
+  <p class="borrador">Página de prueba: journeys paso a paso.</p>
+  <p class="eyebrow">proyecto de título 2026, sobre autodeterminación y apoyos universitarios</p>
+  <h1>Un sistema híbrido: soporte para la entrevista y web adaptativa</h1>
+  <p class="bajada">Para que estudiantes autistas entiendan, decidan, usen y ajusten sus apoyos en la universidad.</p>
+
+  <dl class="en-corto">
+    <div><dt>el problema</dt><dd>Los estudiantes entienden el programa de apoyos tarde, cuando ya los están usando.</dd></div>
+    <div><dt>lo que hice</dt><dd>19 entrevistas, tres arquetipos y un mapa del servicio con sus quiebres.</dd></div>
+    <div><dt>lo que diseñé</dt><dd>Un tablero para la entrevista y una web que se ajusta a cómo prefiere leer cada estudiante.</dd></div>
+  </dl>
+
+  <dl class="ficha">
+    <div><dt>contexto</dt><dd>Taller de Título, Diseño de Interacción, e[ad] PUCV. Parte del Fondecyt N° 1251541.</dd></div>
+    <div><dt>con</dt><dd>PUCV Inclusiva</dd></div>
+    <div><dt>guías</dt><dd>Katherine Exss y Vanessa Vega</dd></div>
+    <div><dt>herramientas</dt><dd>Figma, FigJam, Word y Excel</dd></div>
+  </dl>
+
+  <figure class="foto ancho portada">
+    <img src="../img/casos/autodeterminacion/portada.webp?v=9" width="2400" height="1300" alt="El tablero impreso «Mis apoyos este semestre», con el recorrido del semestre y cuatro tarjetas verdes, y al lado un celular con la pantalla «Así quedó tu web».">
+    <figcaption>Las dos piezas: el soporte para la entrevista y la web.</figcaption>
+  </figure>
+
+  <!-- 01 -->
+  <section class="parte" id="partida" aria-labelledby="h-partida">
+    <h2 id="h-partida">punto de partida<svg class="subraya" aria-hidden="true" viewBox="0 0 300 16" preserveAspectRatio="none" fill="none"><path class="cr" d="M4 10 C60 4 140 3 200 7 C240 9 270 8 296 5" stroke="#D9653F" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></h2>
+    <p class="idea">PUCV Inclusiva ofrece apoyos a estudiantes con discapacidad o neurodivergencia. Pero entrar y usarlos no es tan simple.</p>
+
+    <ul class="cifras">
+      <li><strong>6</strong> profesionales en el programa</li>
+      <li><strong>~1000</strong> estudiantes acompañados</li>
+      <li><strong>280</strong> entraron solo este año</li>
+    </ul>
+
+    <h3>cómo se entra al programa</h3>
+    <ol class="pasos-entrada">
+      <li>El estudiante se declara o le escribe al programa.</li>
+      <li>En una entrevista acuerda sus apoyos.</li>
+      <li>Una ficha con esos apoyos llega a sus profesores.</li>
+    </ol>
+
+    <div class="dos-lados">
+      <div>
+        <p class="etq-chica">en el papel</p>
+        <p>Derechos, políticas y ajustes razonables.</p>
+      </div>
+      <div class="vivido">
+        <p class="etq-chica">en la práctica</p>
+        <p>Reglas poco claras, sobrecarga e incertidumbre.</p>
+      </div>
+    </div>
+
+    <h3>de dónde parto</h3>
+    <p>Me apoyé en la Teoría de la Agencia Causal: para decidir sobre su vida, una persona necesita poder hacer tres cosas.</p>
+    <dl class="agencia">
+      <div><dt>decidir</dt><dd>entender y elegir</dd></div>
+      <div><dt>actuar</dt><dd>usar y ajustar</dd></div>
+      <div><dt>creer</dt><dd>que puede hacerlo</dd></div>
+    </dl>
+
+    <p class="pregunta"><span class="etq-chica">pregunta de diseño</span>¿Cómo puede el diseño de interacción ayudar a que el estudiante comprenda, decida, use y ajuste sus apoyos?</p>
+  </section>
+
+  <!-- 02 -->
+  <section class="parte" id="quienes" aria-labelledby="h-quienes">
+    <h2 id="h-quienes">quiénes son<svg class="subraya" aria-hidden="true" viewBox="0 0 300 16" preserveAspectRatio="none" fill="none"><path class="cr" d="M4 10 C60 4 140 3 200 7 C240 9 270 8 296 5" stroke="#D9653F" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></h2>
+    <p class="idea">Hice 19 entrevistas: 7 a estudiantes, 7 al equipo del programa y 5 a docentes y jefaturas.</p>
+    <p>Con ellas armé dos arquetipos de estudiantes del programa y uno de contexto. Cada uno tiene su journey map.</p>
+    <p class="como-leer"><span class="etq-chica">cómo leer los journey maps</span>La línea de arriba muestra cómo se siente en cada paso. Los números naranjos son quiebres: momentos en que no sabe qué pasa.</p>
+
+    <div class="arq-tabs" role="tablist" aria-label="arquetipos" hidden>
+      <button type="button" role="tab" id="tab-camila" aria-controls="arq-camila" aria-selected="true"><img src="../img/casos/autodeterminacion/retrato-camila.webp?v=9" alt="" width="56" height="56"><span><span class="etq-chica">arquetipo 1</span><strong>Camila</strong><span class="arq-d">llega durante la carrera</span></span></button>
+      <button type="button" role="tab" id="tab-matias" aria-controls="arq-matias" aria-selected="false" tabindex="-1"><img src="../img/casos/autodeterminacion/retrato-matias.webp?v=9" alt="" width="56" height="56"><span><span class="etq-chica">arquetipo 2</span><strong>Matías</strong><span class="arq-d">entra desde el primer año</span></span></button>
+      <button type="button" role="tab" id="tab-tomas" aria-controls="arq-tomas" aria-selected="false" tabindex="-1"><img src="../img/casos/autodeterminacion/retrato-tomas.webp?v=9" alt="" width="56" height="56"><span><span class="etq-chica">arquetipo de contexto</span><strong>Tomás</strong><span class="arq-d">no llega a entrar</span></span></button>
+    </div>
+
+    <article class="persona" id="arq-camila" aria-labelledby="n-camila">
+      <div class="persona-cabeza">
+        <img class="retrato" src="../img/casos/autodeterminacion/retrato-camila.webp?v=9" width="500" height="600" alt="Retrato de Camila, estudiante de arquitectura, dibujando en su mesa de taller.">
+        <div>
+          <p class="etq-chica">arquetipo 1: llega durante la carrera</p>
+          <h3 id="n-camila">Camila, 22 años</h3>
+          <p>Está en tercero de Arquitectura. Recibe su diagnóstico ya en la universidad y llega al programa porque alguien la deriva.</p>
+          <p class="cita">“Me tenían que dar muchos ejemplos…”</p>
+        </div>
+      </div>
+      <div class="persona-listas">
+        <div><p class="etq-chica">le cuesta</p><ul><li>Pedir ayuda y contar su condición.</li><li>No saber qué les llegó a sus profes.</li></ul></div>
+        <div><p class="etq-chica">necesita</p><ul><li>Saber qué puede pedir y si le corresponde.</li><li>Ejemplos de apoyos para su carrera.</li></ul></div>
+      </div>
+      <figure class="recorre ancho" data-n="9">
+        <div class="jp-mapa">
+          <img src="../img/casos/autodeterminacion/jm-camila-completo.webp?v=9" width="1920" height="928" alt="Journey map de Camila completo, con sus nueve pasos de antes a retomar. Abajo se puede recorrer paso a paso.">
+          <div class="jp-foco" aria-hidden="true"></div>
+        </div>
+        <div class="jp-control">
+          <button type="button" class="jp-atras" disabled>← anterior</button>
+          <p class="jp-donde" aria-live="polite">9 pasos, de antes a retomar</p>
+          <button type="button" class="jp-sig">recorrer paso a paso →</button>
+        </div>
+        <ol class="jp-pasos">
+          <li class="jp-paso" data-i="0" hidden>
+            <p class="etq-chica">llegadas</p>
+            <h4>antes</h4>
+            <dl>
+              <div><dt>cómo se siente</dt><dd class="jp-siente">frustración</dd></div>
+              <div><dt>qué piensa</dt><dd class="jp-piensa">“Siempre me ha costado y no sé por qué.”</dd></div>
+              <div class="jp-ancho"><dt>qué pasa</dt><dd><ul><li><span class="quien">docentes</span> Pasa por otra unidad (DAE, evaluación)</li></ul></dd></div>
+              <div class="jp-cuesta con-quiebre"><dt>qué le cuesta</dt><dd><span class="q-num" aria-label="quiebre 1">1</span>No sabe a dónde acudir</dd></div>
+              <div><dt>oportunidad</dt><dd>Que la derivación incluya el contacto del programa</dd></div>
+            </dl>
+          </li>
+          <li class="jp-paso" data-i="1" hidden>
+            <p class="etq-chica">llegadas</p>
+            <h4>descubrir</h4>
+            <dl>
+              <div><dt>cómo se siente</dt><dd class="jp-siente">confusión</dd></div>
+              <div><dt>qué piensa</dt><dd class="jp-piensa">“Nunca había escuchado del programa.”</dd></div>
+              <div class="jp-ancho"><dt>qué pasa</dt><dd><ul><li><span class="quien">docentes</span> Alguien le da el contacto del programa</li></ul></dd></div>
+              <div class="jp-cuesta con-quiebre"><dt>qué le cuesta</dt><dd><span class="q-num" aria-label="quiebre 1">1</span>El programa se conoce de boca en boca</dd></div>
+              <div><dt>oportunidad</dt><dd>Que el programa se vea donde se hace la evaluación</dd></div>
+            </dl>
+          </li>
+          <li class="jp-paso" data-i="2" hidden>
+            <p class="etq-chica">entrar al programa</p>
+            <h4>agendar</h4>
+            <dl>
+              <div><dt>cómo se siente</dt><dd class="jp-siente">expectativa</dd></div>
+              <div><dt>qué piensa</dt><dd class="jp-piensa">“Escribí, pero no sé qué viene después.”</dd></div>
+              <div class="jp-ancho"><dt>qué pasa</dt><dd><ul><li><span class="quien">ella</span> Escribe al programa</li><li><span class="quien">el programa</span> Pide documentos y asigna profesional</li></ul></dd></div>
+              <div class="jp-cuesta"><dt>qué le cuesta</dt><dd>Entra con el semestre ya empezado</dd></div>
+              <div><dt>oportunidad</dt><dd>Mantener los pasos numerados y el plazo de respuesta</dd></div>
+            </dl>
+          </li>
+          <li class="jp-paso" data-i="3" hidden>
+            <p class="etq-chica">entrar al programa</p>
+            <h4>comprender</h4>
+            <dl>
+              <div><dt>cómo se siente</dt><dd class="jp-siente">alivio con dudas</dd></div>
+              <div><dt>qué piensa</dt><dd class="jp-piensa">“Recién en la entrevista entendí de qué se trataba.”</dd></div>
+              <div class="jp-ancho"><dt>qué pasa</dt><dd><ul><li><span class="quien">ella</span> Busca en Instagram y la web</li></ul></dd></div>
+              <div class="jp-cuesta con-quiebre"><dt>qué le cuesta</dt><dd><span class="q-num" aria-label="quiebre 2">2</span>Entiende la idea en general, pero no logra verla en la práctica</dd></div>
+              <div><dt>oportunidad</dt><dd>Mostrar ejemplos de acuerdos antes de la entrevista</dd></div>
+            </dl>
+          </li>
+          <li class="jp-paso" data-i="4" hidden>
+            <p class="etq-chica">entrar al programa</p>
+            <h4>decidir</h4>
+            <dl>
+              <div><dt>cómo se siente</dt><dd class="jp-siente">desorientación</dd></div>
+              <div><dt>qué piensa</dt><dd class="jp-piensa">“Me dijeron qué me podía servir y dije que sí.”</dd></div>
+              <div class="jp-ancho"><dt>qué pasa</dt><dd><ul><li><span class="quien">ella</span> Acuerda sus apoyos</li><li><span class="quien">el programa</span> Entrevista de ingreso</li></ul></dd></div>
+              <div class="jp-cuesta con-quiebre"><dt>qué le cuesta</dt><dd><span class="q-num" aria-label="quiebre 3">3</span>Sale de la entrevista sin entender bien qué pasará, aunque sabe que es positivo</dd></div>
+              <div><dt>oportunidad</dt><dd>Ejemplos de apoyos según el tipo de carrera</dd></div>
+            </dl>
+          </li>
+          <li class="jp-paso" data-i="5" hidden>
+            <p class="etq-chica">llevarlo a la vida académica</p>
+            <h4>informar a docentes</h4>
+            <dl>
+              <div><dt>cómo se siente</dt><dd class="jp-siente">inseguridad</dd></div>
+              <div><dt>qué piensa</dt><dd class="jp-piensa">“No sé qué les llega a mis profes.”</dd></div>
+              <div class="jp-ancho"><dt>qué pasa</dt><dd><ul><li><span class="quien">el programa</span> Envía la ficha</li><li><span class="quien">docentes</span> La ficha llega a cada profe</li></ul></dd></div>
+              <div class="jp-cuesta con-quiebre"><dt>qué le cuesta</dt><dd><span class="q-num" aria-label="quiebre 4">4</span>No ve cómo se hace el envío</dd></div>
+              <div><dt>oportunidad</dt><dd>Avisarle cuándo y a quién llegó su ficha</dd></div>
+            </dl>
+          </li>
+          <li class="jp-paso" data-i="6" hidden>
+            <p class="etq-chica">llevarlo a la vida académica</p>
+            <h4>usar</h4>
+            <dl>
+              <div><dt>cómo se siente</dt><dd class="jp-siente">incertidumbre</dd></div>
+              <div><dt>qué piensa</dt><dd class="jp-piensa">“Tengo el ajuste, pero me da lata pedirlo.”</dd></div>
+              <div class="jp-ancho"><dt>qué pasa</dt><dd><ul><li><span class="quien">el programa</span> Tutorías y apoyos en pruebas</li><li><span class="quien">docentes</span> Docentes aplican los ajustes</li></ul></dd></div>
+              <div class="jp-cuesta con-quiebre"><dt>qué le cuesta</dt><dd><span class="q-num" aria-label="quiebre 5">5</span>Debe pedir el tiempo adicional una semana antes, y lo posterga</dd></div>
+              <div><dt>oportunidad</dt><dd>Una guía de qué incluir al pedir un ajuste</dd></div>
+            </dl>
+          </li>
+          <li class="jp-paso" data-i="7" hidden>
+            <p class="etq-chica">llevarlo a la vida académica</p>
+            <h4>ajustar</h4>
+            <dl>
+              <div><dt>cómo se siente</dt><dd class="jp-siente">confianza</dd></div>
+              <div><dt>qué piensa</dt><dd class="jp-piensa">“Ahora sé mejor qué me sirve.”</dd></div>
+              <div class="jp-ancho"><dt>qué pasa</dt><dd><ul><li><span class="quien">ella</span> Pide el ajuste antes de cada prueba</li><li><span class="quien">el programa</span> Revisión semestral</li></ul></dd></div>
+              <div class="jp-cuesta"><dt>qué le cuesta</dt><dd>Cambiar un acuerdo obliga a reenviarlo</dd></div>
+              <div><dt>oportunidad</dt><dd>Cambiar acuerdos a mitad de semestre sin partir de cero</dd></div>
+            </dl>
+          </li>
+          <li class="jp-paso" data-i="8" hidden>
+            <p class="etq-chica">llevarlo a la vida académica</p>
+            <h4>retomar</h4>
+            <dl>
+              <div><dt>cómo se siente</dt><dd class="jp-siente">seguridad</dd></div>
+              <div><dt>qué piensa</dt><dd class="jp-piensa">“Me escribieron cuando dejé de ir.”</dd></div>
+              <div class="jp-ancho"><dt>qué pasa</dt><dd><ul><li><span class="quien">el programa</span> La contacta si deja de aparecer</li><li><span class="quien">docentes</span> Coordina con docencia</li></ul></dd></div>
+              <div class="jp-cuesta"><dt>qué le cuesta</dt><dd>Retomar depende de que ella responda</dd></div>
+              <div><dt>oportunidad</dt><dd>El primer paso en una crisis, siempre a mano</dd></div>
+            </dl>
+          </li>
+        </ol>
+        <figcaption>Journey map de Camila. <a class="ver-grande" href="../img/casos/autodeterminacion/jm-camila-grande.webp?v=9" data-alt="Journey map de Camila, completo.">ver en grande</a></figcaption>
+      </figure>
+    </article>
+
+    <article class="persona" id="arq-matias" aria-labelledby="n-matias">
+      <div class="persona-cabeza">
+        <img class="retrato" src="../img/casos/autodeterminacion/retrato-matias.webp?v=9" width="500" height="600" alt="Retrato de Matías con una carpeta, en el stand del programa durante la matrícula.">
+        <div>
+          <p class="etq-chica">arquetipo 2: entra desde el primer año</p>
+          <h3 id="n-matias">Matías, 18 años</h3>
+          <p>Está en primero de Ingeniería Comercial. En el colegio tuvo PIE y su familia hablaba con los profes. Se declara al matricularse.</p>
+          <p class="cita">“Pensé que acá iba a ser como en el colegio.”</p>
+        </div>
+      </div>
+      <div class="persona-listas">
+        <div><p class="etq-chica">le cuesta</p><ul><li>Pasar de lo que tenía en el colegio a lo que da la universidad.</li><li>No sabe cómo llega la ficha a los profes.</li></ul></div>
+        <div><p class="etq-chica">necesita</p><ul><li>Saber qué puede dar la universidad y qué no.</li><li>Decidir él, no su familia.</li></ul></div>
+      </div>
+      <figure class="recorre ancho" data-n="9">
+        <div class="jp-mapa">
+          <img src="../img/casos/autodeterminacion/jm-matias-completo.webp?v=9" width="1920" height="928" alt="Journey map de Matías completo, con sus nueve pasos de antes a retomar. Abajo se puede recorrer paso a paso.">
+          <div class="jp-foco" aria-hidden="true"></div>
+        </div>
+        <div class="jp-control">
+          <button type="button" class="jp-atras" disabled>← anterior</button>
+          <p class="jp-donde" aria-live="polite">9 pasos, de antes a retomar</p>
+          <button type="button" class="jp-sig">recorrer paso a paso →</button>
+        </div>
+        <ol class="jp-pasos">
+          <li class="jp-paso" data-i="0" hidden>
+            <p class="etq-chica">llegadas</p>
+            <h4>antes</h4>
+            <dl>
+              <div><dt>cómo se siente</dt><dd class="jp-siente">incertidumbre</dd></div>
+              <div><dt>qué piensa</dt><dd class="jp-piensa">“En el colegio me daban más tiempo, ¿acá también?”</dd></div>
+              <div class="jp-ancho"><dt>qué pasa</dt><dd><ul><li><span class="quien">docentes</span> Viene del PIE, con adecuaciones</li></ul></dd></div>
+              <div class="jp-cuesta"><dt>qué le cuesta</dt><dd>Espera lo mismo que en el colegio</dd></div>
+              <div><dt>oportunidad</dt><dd>Mostrar qué puede dar la universidad y qué no</dd></div>
+            </dl>
+          </li>
+          <li class="jp-paso" data-i="1" hidden>
+            <p class="etq-chica">llegadas</p>
+            <h4>descubrir</h4>
+            <dl>
+              <div><dt>cómo se siente</dt><dd class="jp-siente">curiosidad</dd></div>
+              <div><dt>qué piensa</dt><dd class="jp-piensa">“Marqué que tenía diagnóstico al matricularme.”</dd></div>
+              <div class="jp-ancho"><dt>qué pasa</dt><dd><ul><li><span class="quien">docentes</span> Declara en la matrícula o en el stand</li></ul></dd></div>
+              <div class="jp-cuesta con-quiebre"><dt>qué le cuesta</dt><dd><span class="q-num" aria-label="quiebre 1">1</span>Cree que declarar ya le da los apoyos</dd></div>
+              <div><dt>oportunidad</dt><dd>Que el programa se vea sin que alguien lo nombre</dd></div>
+            </dl>
+          </li>
+          <li class="jp-paso" data-i="2" hidden>
+            <p class="etq-chica">entrar al programa</p>
+            <h4>agendar</h4>
+            <dl>
+              <div><dt>cómo se siente</dt><dd class="jp-siente">desconcierto</dd></div>
+              <div><dt>qué piensa</dt><dd class="jp-piensa">“Me escribieron y fui a la entrevista.”</dd></div>
+              <div class="jp-ancho"><dt>qué pasa</dt><dd><ul><li><span class="quien">él</span> Lo contactan por correo</li></ul></dd></div>
+              <div class="jp-cuesta con-quiebre"><dt>qué le cuesta</dt><dd><span class="q-num" aria-label="quiebre 1">1</span>No sabe qué pasa después de declarar</dd></div>
+              <div><dt>oportunidad</dt><dd>Una vía de contacto que no obligue a ir presencial</dd></div>
+            </dl>
+          </li>
+          <li class="jp-paso" data-i="3" hidden>
+            <p class="etq-chica">entrar al programa</p>
+            <h4>comprender</h4>
+            <dl>
+              <div><dt>cómo se siente</dt><dd class="jp-siente">desorientación</dd></div>
+              <div><dt>qué piensa</dt><dd class="jp-piensa"></dd></div>
+              <div class="jp-ancho"><dt>qué pasa</dt><dd><ul><li><span class="quien">él</span> Entrega su documentación</li></ul></dd></div>
+              <div class="jp-cuesta con-quiebre"><dt>qué le cuesta</dt><dd><span class="q-num" aria-label="quiebre 2">2</span>Le cuesta ajustar lo que esperaba del colegio a lo que es posible</dd></div>
+              <div><dt>oportunidad</dt><dd>Explicar el recorrido del acuerdo, no solo la lista</dd></div>
+            </dl>
+          </li>
+          <li class="jp-paso" data-i="4" hidden>
+            <p class="etq-chica">entrar al programa</p>
+            <h4>decidir</h4>
+            <dl>
+              <div><dt>cómo se siente</dt><dd class="jp-siente">confianza</dd></div>
+              <div><dt>qué piensa</dt><dd class="jp-piensa">“Acepté lo que se parecía al colegio.”</dd></div>
+              <div class="jp-ancho"><dt>qué pasa</dt><dd><ul><li><span class="quien">él</span> Acuerda sus apoyos</li><li><span class="quien">el programa</span> Recomienda apoyos</li><li><span class="quien">el programa</span> Le explican el programa</li></ul></dd></div>
+              <div class="jp-cuesta con-quiebre"><dt>qué le cuesta</dt><dd><span class="q-num" aria-label="quiebre 3">3</span>Sale de la entrevista entendiendo solo en general lo que acordó</dd></div>
+              <div><dt>oportunidad</dt><dd>Mostrar con apoyo visual cómo se pide cada apoyo</dd></div>
+            </dl>
+          </li>
+          <li class="jp-paso" data-i="5" hidden>
+            <p class="etq-chica">llevarlo a la vida académica</p>
+            <h4>informar a docentes</h4>
+            <dl>
+              <div><dt>cómo se siente</dt><dd class="jp-siente">incertidumbre</dd></div>
+              <div><dt>qué piensa</dt><dd class="jp-piensa">“No sé cómo les llega a los profes.”</dd></div>
+              <div class="jp-ancho"><dt>qué pasa</dt><dd><ul><li><span class="quien">el programa</span> Envía la ficha</li><li><span class="quien">docentes</span> La ficha llega a cada profe</li></ul></dd></div>
+              <div class="jp-cuesta con-quiebre"><dt>qué le cuesta</dt><dd><span class="q-num" aria-label="quiebre 4">4</span>No entiende cómo llegan los acuerdos a los profes</dd></div>
+              <div><dt>oportunidad</dt><dd>Avisarle cuándo y a quién llegó su ficha</dd></div>
+            </dl>
+          </li>
+          <li class="jp-paso" data-i="6" hidden>
+            <p class="etq-chica">llevarlo a la vida académica</p>
+            <h4>usar</h4>
+            <dl>
+              <div><dt>cómo se siente</dt><dd class="jp-siente">frustración</dd></div>
+              <div><dt>qué piensa</dt><dd class="jp-piensa">“Avisar antes de cada prueba se me olvida.”</dd></div>
+              <div class="jp-ancho"><dt>qué pasa</dt><dd><ul><li><span class="quien">él</span> Pide el ajuste antes de cada prueba</li><li><span class="quien">el programa</span> Tutorías y apoyos en pruebas</li></ul></dd></div>
+              <div class="jp-cuesta con-quiebre"><dt>qué le cuesta</dt><dd><span class="q-num" aria-label="quiebre 5">5</span>En el colegio no lo pedía, y acá se le olvida avisar una semana antes</dd></div>
+              <div><dt>oportunidad</dt><dd>Recordatorio del plazo antes de cada prueba</dd></div>
+            </dl>
+          </li>
+          <li class="jp-paso" data-i="7" hidden>
+            <p class="etq-chica">llevarlo a la vida académica</p>
+            <h4>ajustar</h4>
+            <dl>
+              <div><dt>cómo se siente</dt><dd class="jp-siente">seguridad</dd></div>
+              <div><dt>qué piensa</dt><dd class="jp-piensa">“Ya entendí que no es como el colegio.”</dd></div>
+              <div class="jp-ancho"><dt>qué pasa</dt><dd><ul><li><span class="quien">él</span> Deja algunos apoyos</li><li><span class="quien">el programa</span> Le proponen revisar sus apoyos</li></ul></dd></div>
+              <div class="jp-cuesta"><dt>qué le cuesta</dt><dd>La ficha se ajusta en la revisión de cada semestre</dd></div>
+              <div><dt>oportunidad</dt><dd>Revisar sus apoyos sin tener que pasar por la oficina</dd></div>
+            </dl>
+          </li>
+          <li class="jp-paso" data-i="8" hidden>
+            <p class="etq-chica">llevarlo a la vida académica</p>
+            <h4>retomar</h4>
+            <dl>
+              <div><dt>cómo se siente</dt><dd class="jp-siente">tranquilidad</dd></div>
+              <div><dt>qué piensa</dt><dd class="jp-piensa"></dd></div>
+              <div class="jp-ancho"><dt>qué pasa</dt><dd><ul><li><span class="quien">él</span> Retoma el contacto</li><li><span class="quien">el programa</span> Vuelve a la oficina</li></ul></dd></div>
+              <div class="jp-cuesta"><dt>qué le cuesta</dt><dd>Retomar depende de que él responda</dd></div>
+              <div><dt>oportunidad</dt><dd>El primer paso en una crisis, siempre a mano</dd></div>
+            </dl>
+          </li>
+        </ol>
+        <figcaption>Journey map de Matías. <a class="ver-grande" href="../img/casos/autodeterminacion/jm-matias-grande.webp?v=9" data-alt="Journey map de Matías, completo.">ver en grande</a></figcaption>
+      </figure>
+    </article>
+
+    <article class="persona contexto" id="arq-tomas" aria-labelledby="n-tomas">
+      <div class="persona-cabeza">
+        <img class="retrato" src="../img/casos/autodeterminacion/retrato-tomas.webp?v=9" width="500" height="600" alt="Retrato de Tomás con mochila, en un pasillo de la universidad con Valparaíso de fondo.">
+        <div>
+          <p class="etq-chica">arquetipo de contexto: no llega a entrar</p>
+          <h3 id="n-tomas">Tomás, 19 años</h3>
+          <p>Está en primero de Historia. Sospecha que podría necesitar apoyo, pero no se acerca al programa y lo deja para después.</p>
+          <p class="cita">“No es tan urgente, lo veo más adelante.”</p>
+        </div>
+      </div>
+      <div class="persona-listas">
+        <div><p class="etq-chica">le cuesta</p><ul><li>Dar el primer paso si nada lo apura.</li><li>El miedo a que lo vean como “el raro”.</li></ul></div>
+        <div><p class="etq-chica">le ayudaría</p><ul><li>Ver qué pasa si se declara y quién se entera.</li><li>Una sección para revisar solo, antes de entrar.</li></ul></div>
+      </div>
+      <p class="nota">No es el foco del proyecto, pero existe: entrevisté a un estudiante así. La propuesta resuelve parte de lo que vive.</p>
+      <figure class="video ancho">
+        <div class="desliza" tabindex="0" role="region" aria-label="Journey map de Tomás, se puede deslizar">
+          <video muted loop playsinline preload="none" poster="../img/casos/autodeterminacion/jm-tomas-inicio.webp?v=9" data-fin="../img/casos/autodeterminacion/jm-tomas-fin.webp?v=9" width="1560" height="1244" aria-label="Journey map de Tomás que se va dibujando: antes, lo descubre, lo deja para después, duda si declarar y sigue afuera.">
+            <source src="../img/casos/autodeterminacion/jm-tomas.mp4?v=9" type="video/mp4">
+          </video>
+        </div>
+        <figcaption><button class="pausa" type="button">pausar</button> Journey map de Tomás. <a class="ver-grande" href="../img/casos/autodeterminacion/jm-tomas-grande.webp?v=9" data-alt="Journey map de Tomás, completo.">ver en grande</a></figcaption>
+      </figure>
+    </article>
+    <p class="nota">Las fotos de los arquetipos son generadas con IA: no son personas reales.</p>
+  </section>
+
+  <!-- 03 -->
+  <section class="parte" id="quiebres" aria-labelledby="h-quiebres">
+    <h2 id="h-quiebres">dónde se rompe<svg class="subraya" aria-hidden="true" viewBox="0 0 300 16" preserveAspectRatio="none" fill="none"><path class="cr" d="M4 10 C60 4 140 3 200 7 C240 9 270 8 296 5" stroke="#D9653F" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></h2>
+    <p class="idea">Junté todo en un mapa del servicio. Muestra lo que hacen el estudiante, el programa, la jefatura de docencia y los docentes.</p>
+    <p>Al cruzar las tres miradas aparecen cinco quiebres.</p>
+
+    <figure class="video ancho">
+      <div class="desliza" tabindex="0" role="region" aria-label="Mapa del servicio, se puede deslizar">
+        <video muted loop playsinline preload="none" poster="../img/casos/autodeterminacion/mapa-inicio.webp?v=9" data-fin="../img/casos/autodeterminacion/mapa-fin.webp?v=9" width="1920" height="1294" aria-label="Mapa del servicio de PUCV Inclusiva en el que van apareciendo los cinco quiebres numerados.">
+          <source src="../img/casos/autodeterminacion/mapa.mp4?v=9" type="video/mp4">
+        </video>
+      </div>
+      <figcaption><button class="pausa" type="button">pausar</button> Mapa del servicio con los quiebres. <a class="ver-grande" href="../img/casos/autodeterminacion/mapa-grande.webp?v=9" data-alt="Mapa del servicio con los quiebres, completo.">ver en grande</a></figcaption>
+    </figure>
+
+    <div class="quiebres">
+      <p class="instruccion" id="q-etq"><span class="mano-icono" aria-hidden="true">☞</span> Elige un quiebre para ver qué le pasa al estudiante y cómo responde la propuesta.</p>
+      <div class="q-lista llaman" role="group" aria-labelledby="q-etq">
+        <button class="q-boton" data-q="1" aria-pressed="true" aria-controls="q-detalle"><span class="num">1</span> no sabe que existe</button>
+        <button class="q-boton" data-q="2" aria-pressed="false" aria-controls="q-detalle"><span class="num">2</span> sale sin entender</button>
+        <button class="q-boton" data-q="3" aria-pressed="false" aria-controls="q-detalle"><span class="num">3</span> decide a ciegas</button>
+        <button class="q-boton" data-q="4" aria-pressed="false" aria-controls="q-detalle"><span class="num">4</span> no sabe qué llega</button>
+        <button class="q-boton" data-q="5" aria-pressed="false" aria-controls="q-detalle"><span class="num">5</span> no sabe cómo pedir</button>
+      </div>
+      <div class="q-detalle" id="q-detalle" aria-live="polite">
+        <div class="q-item" data-q="1">
+          <p class="q-que"><span class="num">1</span> No sabe que el programa existe.</p>
+          <p class="q-frase">“Nunca había escuchado del programa.”</p>
+          <p class="q-resp"><span class="pieza">web</span> Explica el programa y qué pasa si se declara.</p>
+        </div>
+        <div class="q-item" data-q="2" hidden>
+          <p class="q-que"><span class="num">2</span> Sale de la entrevista sin entender lo que acordó.</p>
+          <p class="q-frase">“Recién en la entrevista entendí de qué se trataba.”</p>
+          <p class="q-resp"><span class="pieza">soporte</span> Muestra el recorrido completo en la entrevista.</p>
+          <p class="q-resp"><span class="pieza">web</span> Lo repasa después, a su ritmo.</p>
+        </div>
+        <div class="q-item" data-q="3" hidden>
+          <p class="q-que"><span class="num">3</span> Decide sin saber cómo se vive cada apoyo.</p>
+          <p class="q-frase">“Acepté lo que se parecía al colegio.”</p>
+          <p class="q-resp"><span class="pieza">soporte</span> Tarjetas con ejemplos de cada apoyo.</p>
+        </div>
+        <div class="q-item" data-q="4" hidden>
+          <p class="q-que"><span class="num">4</span> No sabe qué les llega a sus profes.</p>
+          <p class="q-frase">“No sé qué les llega a mis profes.”</p>
+          <p class="q-resp"><span class="pieza">soporte</span> Muestra la ficha y a quién llega.</p>
+          <p class="q-resp"><span class="pieza">web</span> Explica qué pasa con su información.</p>
+        </div>
+        <div class="q-item" data-q="5" hidden>
+          <p class="q-que"><span class="num">5</span> No sabe cómo ni cuándo pedir un apoyo.</p>
+          <p class="q-frase">“Tengo el ajuste, pero me da lata pedirlo.”</p>
+          <p class="q-resp"><span class="pieza">web</span> Lo explica paso a paso.</p>
+          <p class="q-resp"><span class="pieza">soporte</span> La tarjeta de tiempo y horario dice cómo se pide.</p>
+        </div>
+      </div>
+    </div>
+
+    <figure class="hallazgo">
+      <p class="etq">hallazgo</p>
+      <blockquote><p>El estudiante <span class="rodea">entiende el programa tarde<svg aria-hidden="true" viewBox="0 0 200 60" preserveAspectRatio="none" fill="none"><path class="cr" d="M26 34 C18 12 120 2 176 12 C204 18 198 46 150 54 C96 62 18 58 8 38 C2 24 34 10 70 8" stroke="#D9653F" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>, cuando ya usa sus apoyos. Y nadie le muestra qué pasa con su información.</p></blockquote>
+    </figure>
+  </section>
+
+  <!-- 04 -->
+  <section class="parte" id="diseno" aria-labelledby="h-diseno">
+    <h2 id="h-diseno">qué diseñé<svg class="subraya" aria-hidden="true" viewBox="0 0 300 16" preserveAspectRatio="none" fill="none"><path class="cr" d="M4 10 C60 4 140 3 200 7 C240 9 270 8 296 5" stroke="#D9653F" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></h2>
+    <p class="idea">Un sistema híbrido: una pieza física para la entrevista y una web para el resto del tiempo.</p>
+
+    <figure class="video ancho">
+      <video muted loop playsinline preload="none" poster="../img/casos/autodeterminacion/hibrido-fin.webp?v=9" data-fin="../img/casos/autodeterminacion/hibrido-fin.webp?v=9" width="1760" height="740" aria-describedby="hibrido-pasos">
+        <source src="../img/casos/autodeterminacion/hibrido.mp4?v=9" type="video/mp4">
+      </video>
+      <figcaption><button class="pausa" type="button">pausar</button> El sistema en el tiempo: los pasos 2 a 4 se repiten cada semestre.</figcaption>
+    </figure>
+    <ol class="sr" id="hibrido-pasos">
+      <li>Antes de entrar, en la web: conoce el programa y qué pasa si se declara.</li>
+      <li>En la entrevista de ingreso, con el soporte de acuerdos: comprende y acuerda sus apoyos, y se lleva una foto del soporte.</li>
+      <li>Durante el semestre, en la web: revisa cómo y cuándo pedir cada apoyo.</li>
+      <li>En la revisión de cada semestre, con el soporte: ajusta lo que acordó.</li>
+    </ol>
+
+    <p class="creer mano">creer: saber qué pasa en cada paso le da más control sobre sus apoyos.</p>
+  </section>
+
+  <!-- 05 -->
+  <section class="parte" id="se-ve" aria-labelledby="h-se-ve">
+    <h2 id="h-se-ve">cómo se ve<svg class="subraya" aria-hidden="true" viewBox="0 0 300 16" preserveAspectRatio="none" fill="none"><path class="cr" d="M4 10 C60 4 140 3 200 7 C240 9 270 8 296 5" stroke="#D9653F" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></h2>
+
+    <h3>la web se ajusta con cuatro preguntas</h3>
+    <p>La primera vez que entra, la web le pregunta cómo prefiere la información. Prueba avanzar:</p>
+    <div class="onboarding" aria-label="Onboarding de la web">
+      <div class="ob-celu">
+        <img id="ob-img" src="../img/casos/autodeterminacion/onboarding-1.webp?v=9" width="708" height="1400" alt="Pantalla de bienvenida del onboarding.">
+      </div>
+      <div class="ob-texto">
+        <p class="ob-paso" id="ob-paso">paso 1 de 6</p>
+        <div aria-live="polite">
+          <p class="ob-titulo" id="ob-titulo">Bienvenida</p>
+          <p id="ob-desc">Cuatro preguntas cortas. Se pueden saltar y no pide diagnóstico.</p>
+        </div>
+        <div class="ob-puntos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="ob-botones">
+          <button class="boton" id="ob-atras" disabled>← atrás</button>
+          <button class="boton" id="ob-sig">siguiente →</button>
+        </div>
+        <p class="nota">Me guié por WCAG 2.2 (AA) y por pautas de accesibilidad cognitiva.</p>
+      </div>
+    </div>
+
+    <h3>el soporte en la entrevista</h3>
+    <p>Es un tablero impreso. Arriba muestra qué pasa en el semestre. Abajo van las tarjetas de apoyos y una hoja para escribir una meta.</p>
+    <figure class="video ancho">
+      <video muted loop playsinline preload="none" poster="../img/casos/autodeterminacion/soporte-inicio.webp?v=9" data-fin="../img/casos/autodeterminacion/soporte-fin.webp?v=9" width="1800" height="1140" aria-label="El tablero «Mis apoyos este semestre»: las tarjetas se dan vuelta una a una, se marcan los apoyos con plumón y se escribe una meta.">
+        <source src="../img/casos/autodeterminacion/soporte.mp4?v=9" type="video/mp4">
+      </video>
+      <figcaption><button class="pausa" type="button">pausar</button> Las tarjetas se dan vuelta una a una y se marcan con plumón. Al terminar, el estudiante le saca una foto.</figcaption>
+    </figure>
+
+    <h3>las tarjetas</h3>
+    <p>Por dentro están los 15 apoyos del formulario de PUCV Inclusiva, en 4 grupos.</p>
+    <p class="instruccion"><span class="mano-icono" aria-hidden="true">☞</span> Toca una tarjeta para darla vuelta.</p>
+    <ul class="cartas llaman">
+      <li><button class="carta" aria-pressed="false" aria-label="Tarjeta 1, presentación de la información. Dar vuelta">
+        <img class="frente" src="../img/casos/autodeterminacion/carta-1-frente.webp?v=9" width="420" height="630" alt="">
+        <img class="reverso" src="../img/casos/autodeterminacion/carta-1-reverso.webp?v=9" width="420" height="630" alt="">
+      </button>
+      <p class="sr">Apoyos: explicar las instrucciones más de una vez; instrucciones cortas y literales; apoyos visuales en clases y pruebas; formato de prueba adaptado.</p></li>
+      <li><button class="carta" aria-pressed="false" aria-label="Tarjeta 2, ejecución y expresión. Dar vuelta">
+        <img class="frente" src="../img/casos/autodeterminacion/carta-2-frente.webp?v=9" width="420" height="630" alt="">
+        <img class="reverso" src="../img/casos/autodeterminacion/carta-2-reverso.webp?v=9" width="420" height="630" alt="">
+      </button>
+      <p class="sr">Apoyos: más tiempo para ordenar ideas en pruebas orales; usar apoyos visuales al exponer; no evalúan el contacto visual; no evalúan la fluidez al hablar.</p></li>
+      <li><button class="carta" aria-pressed="false" aria-label="Tarjeta 3, entorno. Dar vuelta">
+        <img class="frente" src="../img/casos/autodeterminacion/carta-3-frente.webp?v=9" width="420" height="630" alt="">
+        <img class="reverso" src="../img/casos/autodeterminacion/carta-3-reverso.webp?v=9" width="420" height="630" alt="">
+      </button>
+      <p class="sr">Apoyos: usar juguete sensorial; salir a regularme hasta 15 minutos; usar tapones o audífonos; rendir pruebas en otro lugar; apoyo para entrar a un grupo.</p></li>
+      <li><button class="carta" aria-pressed="false" aria-label="Tarjeta 4, tiempo y horario. Dar vuelta">
+        <img class="frente" src="../img/casos/autodeterminacion/carta-4-frente.webp?v=9" width="420" height="630" alt="">
+        <img class="reverso" src="../img/casos/autodeterminacion/carta-4-reverso.webp?v=9" width="420" height="630" alt="">
+      </button>
+      <p class="sr">Apoyos: tiempo extra en las pruebas; rendir pruebas en la oficina del programa; en qué ramos.</p></li>
+    </ul>
+    <p class="nota">Los pictogramas son provisorios, para probar la impresión.</p>
+  </section>
+
+  <nav class="siguiente" aria-label="Otros casos">
+    <a href="../#proyectos">← todos los proyectos</a>
+    <span class="pronto">siguiente: Neuromaps (en preparación)</span>
+  </nav>
+</main>
+</body>
+</html>
