@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antonia Pino · diseño de interacción y servicios</title>
+<meta name="description" content="Portafolio de Antonia Pino Salinas, diseño de interacción y servicios con foco en accesibilidad cognitiva.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Inter:wght@400;500&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="img/dibujos/cara-5-feliz.png" type="image/png">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/inicio.css">
+<meta name="robots" content="noindex">
+<style>/* prueba: la frase sube para no chocar con el piso del dibujo */ .fl1 { top: 47%; } .fl2 { top: 63.5%; }</style>
+<script>document.documentElement.classList.add('js');</script>
+<script src="js/inicio.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+<filter id="cr1" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="2" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="3" xChannelSelector="R" yChannelSelector="G" result="r"/><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="5" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.4 0 0 0 1.35" result="ga"/><feComposite in="r" in2="ga" operator="in"/></filter>
+<filter id="cr2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="3" xChannelSelector="R" yChannelSelector="G" result="r"/><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="9" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.4 0 0 0 1.35" result="ga"/><feComposite in="r" in2="ga" operator="in"/></filter>
+<filter id="cr3" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="11" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="3" xChannelSelector="R" yChannelSelector="G" result="r"/><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="13" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.4 0 0 0 1.35" result="ga"/><feComposite in="r" in2="ga" operator="in"/></filter>
+<filter id="tb1" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="2.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="tb2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="8" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="2.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="tb3" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="14" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="2.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<a class="saltar" href="#sobre-mi">saltar al contenido</a>
+
+<main class="pagina">
+  <svg class="trazo cr" aria-hidden="true"><path class="linea-trazo" d="" fill="none" stroke="#2333A8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path class="medidor" d="" fill="none" stroke="none"/></svg>
+
+  <section class="hero" aria-label="Presentación">
+    <div class="hero-top">
+      <p class="marca">portafolio · 2027</p>
+      <div class="controles">
+        <button class="boton" type="button" id="pausar" aria-pressed="false">pausar</button>
+        <button class="boton" type="button" id="de-nuevo" aria-label="ver de nuevo"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span class="txt">ver de nuevo</span></button>
+      </div>
+    </div>
+    <div class="hero-anim">
+      <div class="historia">
+        <video class="video-historia" muted playsinline preload="auto" aria-hidden="true" tabindex="-1" poster="img/historia/v9/primero.webp"
+          data-grande="img/historia/v9/historia.mp4" data-chico="img/historia/v9/historia-chica.mp4"
+          data-fin="img/historia/v9/ultimo.webp" data-fin-chico="img/historia/v9/ultimo-chica.webp"></video>
+        <h1 class="frase" aria-label="observar antes de diseñar.">
+          <span class="fl fl1" aria-hidden="true" data-desde="16.58" data-dura="0.83"><img src="img/dibujos/frase-observar.png" alt="" width="410" height="100" style="--h:1"><img src="img/dibujos/frase-antes.png" alt="" width="293" height="112" style="--h:1.125"></span>
+          <span class="fl fl2" aria-hidden="true" data-desde="17.42" data-dura="0.75"><img src="img/dibujos/frase-de.png" alt="" width="107" height="83" style="--h:.8315"><img src="img/dibujos/frase-disenar.png" alt="" width="395" height="96" style="--h:.962"></span>
+        </h1>
+      </div>
+      <p class="sr">Animación dibujada: Antonia saluda, “hola, soy anto”. Un chico llega a una oficina y el funcionario le explica un trámite con demasiados pasos y palabras difíciles; el chico se enreda. Antonia dibuja lo que vivió como un journey map, con caritas que bajan hasta un quiebre y vuelven a subir. Piensa con el lápiz en la boca y se le ocurre una idea: el mismo trámite en un celular, un paso por pantalla, y el chico sonríe.</p>
+    </div>
+    <div class="pie-hero">
+      <div class="quien">
+        <p class="nombre">antonia pino<span>.</span></p>
+        <p class="linea">diseño de interacción y servicios, con foco en <mark>accesibilidad cognitiva</mark></p>
+      </div>
+      <a class="baja" href="#sobre-mi">baja para ver más <svg aria-hidden="true" width="18" height="26" viewBox="0 0 18 26" fill="none" stroke="#2333A8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2 C8 10 10 16 9 23 M3 17 L9 23 L15 17"/></svg></a>
+    </div>
+  </section>
+
+  <div class="recorrido">
+    <section class="parada der" id="sobre-mi" aria-labelledby="t-sobre">
+      <span class="pin" style="--c:#2333A8" aria-hidden="true"></span>
+      <div class="adorno revela" aria-hidden="true">
+        <img src="img/dibujos/perrito-mano.png" width="200" height="201" alt="">
+      </div>
+      <div class="contenido revela">
+        <h2 class="etiqueta" id="t-sobre">sobre mí</h2>
+        <p class="mano cr">hola, soy anto.</p>
+        <p class="desc">Lo que más me mueve del diseño es conectar con las personas. Estudio diseño de interacción en la e[ad] PUCV y me enfoco en servicios y accesibilidad cognitiva.</p>
+      </div>
+    </section>
+
+    <h2 class="etiqueta titulo-proyectos" id="proyectos">proyectos</h2>
+
+    <section class="parada izq proyecto" style="--c:#D9653F" aria-labelledby="p-auto">
+      <a class="contenido" href="caso/autodeterminacion.html">
+        <div class="revela">
+          <p class="meta">proyecto de título · 2026</p>
+          <h3 id="p-auto"><span class="titulo">Autodeterminación y apoyos<svg class="subraya cr" viewBox="0 0 240 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 8 C40 3 80 12 122 7 S200 4 237 9"/></svg></span></h3>
+          <p class="desc">Estudiantes autistas en la universidad: modelo de apoyos, arquetipos y journey maps con sus quiebres.</p>
+          <span class="mas">ver caso →</span>
+        </div>
+      </a>
+    </section>
+
+    <section class="parada der proyecto" style="--c:#E0B43C" aria-labelledby="p-neuro">
+      <div class="contenido">
+        <div class="revela">
+          <p class="meta">2025</p>
+          <h3 id="p-neuro"><span class="titulo">Neuromaps<svg class="subraya cr" viewBox="0 0 240 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 8 C40 3 80 12 122 7 S200 4 237 9"/></svg></span></h3>
+          <p class="desc">Descripción por escribir.</p>
+          <span class="mas pronto">caso en preparación</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="parada izq proyecto" style="--c:#3E8F7A" aria-labelledby="p-polk">
+      <div class="contenido">
+        <div class="revela">
+          <p class="meta">2026</p>
+          <h3 id="p-polk"><span class="titulo">PolkUp<svg class="subraya cr" viewBox="0 0 240 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 8 C40 3 80 12 122 7 S200 4 237 9"/></svg></span></h3>
+          <p class="desc">De un juego físico a una web, con código e IA.</p>
+          <span class="mas pronto">caso en preparación</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="parada der proyecto" style="--c:#6B7BD6" aria-labelledby="p-metro">
+      <div class="contenido">
+        <div class="revela">
+          <p class="meta">2023 · revisado en 2026</p>
+          <h3 id="p-metro"><span class="titulo">Metro de Valparaíso<svg class="subraya cr" viewBox="0 0 240 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 8 C40 3 80 12 122 7 S200 4 237 9"/></svg></span></h3>
+          <p class="desc">ViajaFácil, mirado otra vez como servicio.</p>
+          <span class="mas pronto">caso en preparación</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="parada der" id="contacto" aria-labelledby="t-contacto">
+      <span class="pin" style="--c:#2333A8" aria-hidden="true"></span>
+      <div class="contenido revela">
+        <h2 class="etiqueta" id="t-contacto">contacto</h2>
+        <p class="mano cr">conversemos.</p>
+        <ul class="enlaces">
+          <li>correo</li><li>linkedin</li><li>behance</li>
+        </ul>
+        <p class="nota-construccion">(los enlaces se agregan pronto)</p>
+      </div>
+    </section>
+
+    <div class="fin revela" aria-hidden="true">
+      <img class="cr" src="img/dibujos/flor.svg" width="100" height="140" alt="">
+    </div>
+  </div>
+</main>
+
+<footer class="pie">
+  <p class="nota-construccion">Versión en construcción. Los dibujos y algunos textos son provisorios.</p>
+</footer>
+</body>
+</html>
