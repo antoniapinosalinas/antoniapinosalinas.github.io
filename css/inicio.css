@@ -25,8 +25,8 @@
 .frase { position: absolute; inset: 0; margin: 0; font-size: 1rem; line-height: 1; pointer-events: none; --alto: 6.3cqw; }
 .fl { position: absolute; left: 50.4%; display: flex; align-items: flex-end; gap: 0 calc(var(--alto) * .32); white-space: nowrap; }
 .js .fl { clip-path: inset(-12% 100% -12% -4%); }
-.fl1 { top: 65.5%; }
-.fl2 { top: 82%; }
+.fl1 { top: 47%; }
+.fl2 { top: 63.5%; }
 .fl img { display: block; width: auto; max-width: none; height: calc(var(--alto) * var(--h)); }
 .vivo .fl img { animation: tiembla .375s step-end infinite; }
 @keyframes tiembla { 0% { filter: url(#tb1); } 33% { filter: url(#tb2); } 66% { filter: url(#tb3); } }
