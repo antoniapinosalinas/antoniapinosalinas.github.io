@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ViajaFácil, Metro de Valparaíso | Antonia Pino</title>
+<meta name="description" content="De la investigación con usuarios del Metro de Valparaíso a una app para planificar el viaje y cargar la tarjeta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Inter:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="../img/dibujos/cara-5-feliz.png" type="image/png">
+<link rel="stylesheet" href="../css/base.css?v=8">
+<link rel="stylesheet" href="../css/caso.css?v=8">
+<link rel="stylesheet" href="../css/piezas.css?v=1">
+<script>document.documentElement.classList.add('js');</script>
+<script src="../js/caso.js?v=8" defer></script>
+<script src="../js/piezas.js?v=1" defer></script>
+</head>
+<body style="--c:#5363C4;--c-suave:#EEF1FB">
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+<filter id="cr1" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="2" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="3" xChannelSelector="R" yChannelSelector="G" result="r"/><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="5" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.4 0 0 0 1.35" result="ga"/><feComposite in="r" in2="ga" operator="in"/></filter>
+</defs></svg>
+
+<a class="saltar" href="#contenido">saltar al contenido</a>
+
+<header class="top caso-top">
+  <a class="firma" href="../"><span class="flecha" aria-hidden="true">←</span><img src="../img/dibujos/nombre-antonia-pino.png?v=8" width="440" height="80" alt="Antonia Pino,"><span class="firma-dice">volver al inicio</span></a>
+</header>
+
+<nav class="riel" aria-label="etapas del caso" hidden>
+  <div class="riel-linea" aria-hidden="true"><i class="riel-base"></i><i class="riel-lleno"></i></div>
+  <ol>
+    <li><a href="#partida"><b>1.</b> <span>punto de partida</span></a></li>
+    <li><a href="#viaje"><b>2.</b> <span>el viaje</span></a></li>
+    <li><a href="#diseno"><b>3.</b> <span>qué diseñamos</span></a></li>
+    <li><a href="#cambios"><b>4.</b> <span>qué cambié después</span></a></li>
+  </ol>
+  <p class="riel-quedan" aria-hidden="true"></p>
+</nav>
+
+<dialog class="lupa" aria-label="imagen en grande">
+  <div class="lupa-barra">
+    <button type="button" class="lupa-zoom" aria-pressed="false">acercar</button>
+    <button type="button" class="lupa-cerrar">cerrar</button>
+  </div>
+  <div class="lupa-marco" tabindex="0"><img alt=""></div>
+</dialog>
+
+<main class="articulo" id="contenido">
+  <p class="borrador">Borrador: textos y piezas por revisar.</p>
+  <p class="eyebrow">Metro de Valparaíso, 2023, revisado en 2026</p>
+  <h1>ViajaFácil: planificar el viaje y cargar la tarjeta en un solo lugar</h1>
+  <p class="bajada">Una app para quienes viajan en el tren que une el Puerto con Limache.</p>
+
+  <dl class="en-corto">
+    <div><dt>el problema</dt><dd>La información del metro existe, pero no llega cuando la persona la necesita.</dd></div>
+    <div><dt>lo que hice</dt><dd>Investigué sola: encuesta, entrevistas, cuatro arquetipos y un journey map.</dd></div>
+    <div><dt>lo que diseñamos</dt><dd>En equipo, una app que compara transportes y carga la tarjeta sin hacer fila.</dd></div>
+  </dl>
+
+  <dl class="ficha">
+    <div><dt>contexto</dt><dd>Diseño de Experiencia de Usuario, e[ad] PUCV</dd></div>
+    <div><dt>equipo del rediseño</dt><dd>Bruno Vidal, Macarena Alonso, Francesca Favilla y yo</dd></div>
+    <div><dt>mi parte</dt><dd>La investigación. En el equipo, los flujos, el wireflow y el prototipo</dd></div>
+    <div><dt>herramientas</dt><dd>Google Forms y Adobe XD</dd></div>
+  </dl>
+
+  <figure class="foto ancho portada">
+    <img src="../img/casos/metro/portada.webp" width="1920" height="1160" alt="Tres pantallas de ViajaFácil: comparar opciones de viaje, el inicio y la tarjeta con su saldo.">
+    <figcaption>ViajaFácil, con las pantallas redibujadas en 2026.</figcaption>
+  </figure>
+
+  <section class="parte" id="partida" aria-labelledby="h-partida">
+    <h2 id="h-partida">punto de partida<svg class="subraya" aria-hidden="true" viewBox="0 0 300 16" preserveAspectRatio="none" fill="none"><path d="M4 10 C60 4 140 3 200 7 C240 9 270 8 296 5" stroke="#D9653F" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></h2>
+    <p class="idea">Hice una encuesta y entrevistas para saber cómo es viajar en el metro.</p>
+    <ul class="cifras">
+      <li><strong>21</strong> respuestas a la encuesta, la mayoría de 19 a 30 años</li>
+      <li><strong>6</strong> de esas personas no sabían que el metro tiene una app</li>
+      <li><strong>4</strong> arquetipos: una escolar, un universitario, una trabajadora y un adulto mayor</li>
+    </ul>
+
+    <h3>uno de los cuatro arquetipos</h3>
+    <div class="arq">
+      <h4>Manuel, 78 años</h4>
+      <p class="cita">“Tengo asegurado el tiempo, porque no hay tacos.”</p>
+      <dl>
+        <div><dt>su viaje</dt><dd>Va desde Recreo a la estación Hospital pocas veces al mes, para controlar su enfermedad.</dd></div>
+        <div><dt>por qué el metro</dt><dd>Le parece más cómodo, barato y estable que la micro, que maneja muy rápido.</dd></div>
+        <div><dt>le cuesta</dt><dd>El torniquete, la falta de baños y encontrar bien la tarifa y la llegada de los trenes.</dd></div>
+        <div><dt>necesita</dt><dd>Máquinas más entendibles, información más clara, más asientos y ascensores en Valparaíso.</dd></div>
+      </dl>
+    </div>
+    <p class="nota" style="margin-top:22px !important">Contenido de 2023, ordenado de nuevo en 2026. <a class="ver-grande" href="../img/casos/metro/original-arquetipo.webp" data-alt="Arquetipo original de Manuel, de 2023.">ver el original</a></p>
+  </section>
+
+  <section class="parte" id="viaje" aria-labelledby="h-viaje">
+    <h2 id="h-viaje">el viaje<svg class="subraya" aria-hidden="true" viewBox="0 0 300 16" preserveAspectRatio="none" fill="none"><path d="M4 10 C60 4 140 3 200 7 C240 9 270 8 296 5" stroke="#D9653F" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></h2>
+    <p class="idea">El journey map sigue a una estudiante que viaja todos los días desde Limache.</p>
+    <p>La parte más difícil pasa antes de subir al tren: cargar la tarjeta, pasar el torniquete y esperar.</p>
+    <p class="instruccion"><span class="mano-icono" aria-hidden="true">☞</span> Toca un paso para ver qué piensa y qué falla.</p>
+    <figure class="viaje ancho" data-inicio="3" style="--n:9">
+      <div class="v-tramos"><span style="--s:5">antes de subir</span><span style="--s:2">en el tren</span><span style="--s:2">al llegar</span></div>
+      <div class="v-mapa">
+        <svg class="v-linea" viewBox="0 0 1000 230" preserveAspectRatio="none" aria-hidden="true"><path class="v-medio" vector-effect="non-scaling-stroke" d="M0 115H1000"/><path class="v-curva" vector-effect="non-scaling-stroke" d="M56 35 C111 35 111 135 167 135 C222 135 222 192 278 192 C333 192 333 207 389 207 C444 207 444 172 500 172 C556 172 556 115 611 115 C667 115 667 162 722 162 C778 162 778 23 833 23 C889 23 889 126 944 126"/></svg>
+        <ol class="v-pasos">
+          <li><button type="button" class="v-boton" style="--y:0.152"><i>1</i><span>necesita viajar</span></button></li>
+          <li><button type="button" class="v-boton" style="--y:0.585"><i>2</i><span>busca el horario</span></button></li>
+          <li><button type="button" class="v-boton quiebre" style="--y:0.834"><i>3</i><span>carga la tarjeta</span></button></li>
+          <li><button type="button" class="v-boton quiebre" style="--y:0.900"><i>4</i><span>pasa el torniquete</span></button></li>
+          <li><button type="button" class="v-boton quiebre" style="--y:0.749"><i>5</i><span>espera el tren</span></button></li>
+          <li><button type="button" class="v-boton" style="--y:0.500"><i>6</i><span>sube</span></button></li>
+          <li><button type="button" class="v-boton" style="--y:0.703"><i>7</i><span>viaja</span></button></li>
+          <li><button type="button" class="v-boton" style="--y:0.100"><i>8</i><span>llega</span></button></li>
+          <li><button type="button" class="v-boton" style="--y:0.546"><i>9</i><span>sale</span></button></li>
+        </ol>
+        </div>
+      <div>
+        <div class="v-ficha"><h4>1. necesita viajar</h4><p class="dice">“Necesito un transporte seguro, que llegue rápido y a buen precio.”</p><dl><div><dt>qué usa</dt><dd>La app o la página de EFE.</dd></div><div class="falla"><dt>qué falla</dt><dd>La app se demora en cargar. A veces no carga.</dd></div></dl></div>
+        <div class="v-ficha"><h4>2. busca el horario</h4><p class="dice">“Quiero ver fácil las tarifas por horario y a qué hora sale cada tren.”</p><dl><div><dt>qué usa</dt><dd>La app, la página de EFE y Google Maps.</dd></div><div class="falla"><dt>qué falla</dt><dd>La app muestra solo el próximo tren, sin el horario del día completo. Los horarios cambian según el día de la semana.</dd></div></dl></div>
+        <div class="v-ficha"><h4>3. carga la tarjeta</h4><p class="dice">“Quiero cargar mi TNE rápido por la app, sin esperar en la caja.”</p><dl><div><dt>qué usa</dt><dd>La app, la caja de autoservicio o la caja con atención.</dd></div><div class="falla"><dt>qué falla</dt><dd>Si carga por la app, igual tiene que pasar a validar en la caja. Si va con apuro, puede perder el tren.</dd></div></dl></div>
+        <div class="v-ficha"><h4>4. pasa el torniquete</h4><p class="dice">“Ojalá pudiera ver los datos de mi tarjeta al pasar, sin tener que buscarlos.”</p><dl><div><dt>qué usa</dt><dd>El torniquete y los funcionarios que ayudan.</dd></div><div class="falla"><dt>qué falla</dt><dd>Es brusco, cuesta pasar con bolso y no muestra el saldo. Quien usa silla de ruedas tiene que esperar a que alguien le abra por el costado.</dd></div></dl></div>
+        <div class="v-ficha"><h4>5. espera el tren</h4><p class="dice">“Tengo que esperar atenta a la puerta. Si no, se llenan los asientos.”</p><dl><div><dt>qué usa</dt><dd>La pantalla con el próximo tren y su destino.</dd></div><div class="falla"><dt>qué falla</dt><dd>La pantalla es lenta y no deja fijos el horario ni el destino. Hay que mirarla mucho rato.</dd></div></dl></div>
+        <div class="v-ficha"><h4>6. sube</h4><p class="dice">“¡Es un tren simple, va a venir llenísimo! Qué bueno, alcancé asiento.”</p><dl><div><dt>qué usa</dt><dd>El botón para abrir las puertas.</dd></div><div class="falla"><dt>qué falla</dt><dd>Los trenes simples van llenos. La gente baja y sube al mismo tiempo y se pasa a llevar.</dd></div></dl></div>
+        <div class="v-ficha"><h4>7. viaja</h4><p class="dice">“Tuve que dar el asiento. Voy de pie, incómoda, y el ruido me cansa.”</p><dl><div><dt>qué usa</dt><dd>Los anuncios de estaciones por altavoz.</dd></div><div class="falla"><dt>qué falla</dt><dd>Los vagones van llenos y suben cantantes y vendedores. La comodidad depende de si el tren es nuevo o antiguo.</dd></div></dl></div>
+        <div class="v-ficha"><h4>8. llega</h4><p class="dice">“¡Llegué a la hora que tenía pensada!”</p><dl><div><dt>qué usa</dt><dd>El botón para abrir las puertas.</dd></div><div class="falla"><dt>qué falla</dt><dd>La gente del andén sube sin dejar bajar.</dd></div></dl></div>
+        <div class="v-ficha"><h4>9. sale</h4><p class="dice">“Voy a tener que buscar mi saldo para saber si cargo la TNE. Y quiero ir al baño, pero no hay.”</p><dl><div><dt>qué usa</dt><dd>El torniquete, las cajas, los funcionarios y guardias.</dd></div><div class="falla"><dt>qué falla</dt><dd>No sabe cuánto saldo le quedó. No hay baño en la estación.</dd></div></dl></div>
+      </div>
+      <div class="v-control" data-controles hidden><button type="button" class="boton" data-atras>← atrás</button><button type="button" class="boton" data-sig>siguiente →</button></div>
+      <figcaption>La línea sube cuando el paso va mejor. En naranjo, los puntos más bajos. <span class="hecho">Hecho en 2023, redibujado en 2026.</span> <a class="ver-grande" href="../img/casos/metro/original-journey.webp" data-alt="Journey map original de 2023, en amarillo y gris.">ver el original</a></figcaption>
+    </figure>
+
+    <h3>cargar la tarjeta cambia de manos</h3>
+    <p>La app promete ahorrar la fila, pero la persona termina igual en la caja.</p>
+    <figure class="cruce ancho" style="--f:3;--k:4">
+      <p class="c-titulo">en 2023, según el journey</p>
+      <div class="c-pistas"><div class="c-nombres"><span style="--i:0">en el celular</span><span style="--i:1">en la estación</span><span style="--i:2">con una persona</span></div><ol class="c-plano"><svg viewBox="0 0 1000 276" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M125 46 C250 46 250 230 375 230 M375 230 C500 230 500 138 625 138 M625 138 C750 138 750 46 875 46 "/></svg><li style="--col:1;--fila:1">carga en la app</li><li style="--col:2;--fila:3" class=quiebre>valida en la caja</li><li style="--col:3;--fila:2">pasa el torniquete</li><li style="--col:4;--fila:1" class=quiebre>busca su saldo</li></ol></div>
+    </figure>
+
+    <h3>lo que encontré</h3>
+    <p>En 2023 sinteticé con 16 notas y una lista de soluciones. En 2026 volví a las mismas notas y las ordené según lo que le cuesta a cada persona.</p>
+    <div class="lista-h">
+      <div><h4>La información existe, pero no llega cuando se necesita</h4><p>La app muestra solo el próximo tren y las pantallas de la estación son lentas.</p><ul class="notas"><li>la app se buguea, le falta info más precisa</li><li>información poco clara</li><li>los letreros de aviso del tren son muy molestos</li><li>poca transparencia con saldo y pagos de la TNE</li></ul></div>
+      <div><h4>El acceso no está pensado para todos los cuerpos</h4><p>Las manillas quedan altas para escolares y quien usa silla de ruedas depende de que alguien le abra.</p><ul class="notas"><li>molesto pasar con bolsos en el torniquete</li><li>no hay ascensores en estaciones de Valparaíso</li><li>es poco estable el viaje y te caes</li><li>no hay baños</li></ul></div>
+      <div><h4>Lo digital todavía depende de lo presencial</h4><p>La tarjeta se carga en la app, pero se valida en una caja. Así no ahorra tiempo.</p><ul class="notas"><li>máquinas de autoservicio poco intuitivas</li></ul></div>
+    </div>
+    <p>Las otras siete notas hablan de frecuencia, seguridad e infraestructura. El rediseño de la app no las aborda.</p>
+    <p class="nota">Notas de 2023, agrupadas de nuevo en 2026. <a class="ver-grande" href="../img/casos/metro/original-sintesis.webp" data-alt="Síntesis original de 2023, con notas de colores.">ver el original</a></p>
+  </section>
+
+  <section class="parte" id="diseno" aria-labelledby="h-diseno">
+    <h2 id="h-diseno">qué diseñamos<svg class="subraya" aria-hidden="true" viewBox="0 0 300 16" preserveAspectRatio="none" fill="none"><path d="M4 10 C60 4 140 3 200 7 C240 9 270 8 296 5" stroke="#D9653F" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></h2>
+    <p class="idea">Con mi equipo ordenamos la información de la app en dos recorridos: planificar el viaje y cargar la tarjeta.</p>
+    <p>Yo dibujé los flujos en un wireflow y armé el prototipo. <a class="ver-grande" href="../img/casos/metro/original-wireflow.webp" data-alt="Wireflow del primer prototipo, de 2023.">ver el wireflow</a></p>
+
+    <h3>planificar el viaje</h3>
+    <figure class="proto" aria-label="Pantallas para planificar un viaje">
+      <ol class="p-pasos">
+        <li class="p-paso"><div class="ob-celu"><img src="../img/casos/metro/inicio-2026.webp" width="720" height="1560" alt="Pantalla de inicio de ViajaFácil: ¿Qué necesitas? Planificar viaje, tarifas, horarios, todos los transportes y preguntas frecuentes." loading="lazy"></div><div class="p-texto"><p class="ob-paso">pantalla 1 de 5</p><p class="ob-titulo">Qué necesita</p><p>Parte por una pregunta. Para consultar no hace falta una cuenta.</p></div></li>
+        <li class="p-paso"><div class="ob-celu"><img src="../img/casos/metro/p2.webp" width="720" height="1560" alt="Pantalla ¿A dónde vas?, con origen, destino y dos paradas cercanas." loading="lazy"></div><div class="p-texto"><p class="ob-paso">pantalla 2 de 5</p><p class="ob-titulo">A dónde va</p><p>Escribe su destino y la app le muestra las paradas que tiene cerca.</p></div></li>
+        <li class="p-paso"><div class="ob-celu"><img src="../img/casos/metro/p3.webp" width="720" height="1560" alt="Pantalla para elegir metro, micro o Uber, y la hora de salida o de llegada." loading="lazy"></div><div class="p-texto"><p class="ob-paso">pantalla 3 de 5</p><p class="ob-titulo">Cómo y cuándo</p><p>Elige los transportes que usaría y si sale ahora o a otra hora.</p></div></li>
+        <li class="p-paso"><div class="ob-celu"><img src="../img/casos/metro/p4.webp" width="720" height="1560" alt="Pantalla con un mapa del trayecto y tres opciones con su tiempo y su precio." loading="lazy"></div><div class="p-texto"><p class="ob-paso">pantalla 4 de 5</p><p class="ob-titulo">Comparar</p><p>Ve juntos el tiempo y el precio de cada opción. En las pruebas valoraron esta comparación.</p></div></li>
+        <li class="p-paso"><div class="ob-celu"><img src="../img/casos/metro/p5.webp" width="720" height="1560" alt="Pantalla del viaje: 14 minutos en total, horas de paso por estación y próximos trenes." loading="lazy"></div><div class="p-texto"><p class="ob-paso">pantalla 5 de 5</p><p class="ob-titulo">El viaje completo</p><p>Cuánto camina, a qué hora pasa por cada estación y cuáles son los trenes que siguen.</p></div></li>
+      </ol>
+      <div class="p-control" data-controles hidden><button type="button" class="boton" data-atras>← atrás</button><button type="button" class="boton" data-sig>siguiente →</button></div>
+      <div class="p-tira" data-controles hidden><button type="button" class="p-mini" aria-label="pantalla 1: Qué necesita"><img src="../img/casos/metro/inicio-2026.webp" width="720" height="1560" alt="" loading="lazy"></button><button type="button" class="p-mini" aria-label="pantalla 2: A dónde va"><img src="../img/casos/metro/p2.webp" width="720" height="1560" alt="" loading="lazy"></button><button type="button" class="p-mini" aria-label="pantalla 3: Cómo y cuándo"><img src="../img/casos/metro/p3.webp" width="720" height="1560" alt="" loading="lazy"></button><button type="button" class="p-mini" aria-label="pantalla 4: Comparar"><img src="../img/casos/metro/p4.webp" width="720" height="1560" alt="" loading="lazy"></button><button type="button" class="p-mini" aria-label="pantalla 5: El viaje completo"><img src="../img/casos/metro/p5.webp" width="720" height="1560" alt="" loading="lazy"></button></div>
+      <figcaption><span class="hecho">Flujo de 2023, con pantallas redibujadas en 2026.</span> <a class="ver-grande" href="../img/casos/metro/original-planificar.webp" data-alt="Flujo original de 2023 para planificar el viaje.">ver el original</a></figcaption>
+    </figure>
+
+    <h3>cargar la tarjeta</h3>
+    <figure class="proto" aria-label="Pantallas para cargar la tarjeta">
+      <ol class="p-pasos">
+        <li class="p-paso"><div class="ob-celu"><img src="../img/casos/metro/r1.webp" width="720" height="1560" alt="Pantalla Agregar tarjeta, con MerVal, TNE, Adulto Mayor y Bip." loading="lazy"></div><div class="p-texto"><p class="ob-paso">pantalla 1 de 4</p><p class="ob-titulo">Agregar la tarjeta</p><p>Una sola billetera para las tarjetas que ya usa, también la TNE y la de adulto mayor.</p></div></li>
+        <li class="p-paso"><div class="ob-celu"><img src="../img/casos/metro/r2.webp" width="720" height="1560" alt="Pantalla Mis tarjetas, con saldo de cero pesos y el botón Cargar tarjeta." loading="lazy"></div><div class="p-texto"><p class="ob-paso">pantalla 2 de 4</p><p class="ob-titulo">Ver el saldo</p><p>El saldo queda a la vista, sin tener que buscarlo.</p></div></li>
+        <li class="p-paso"><div class="ob-celu"><img src="../img/casos/metro/r3.webp" width="720" height="1560" alt="Pantalla de pago de dos mil pesos." loading="lazy"></div><div class="p-texto"><p class="ob-paso">pantalla 3 de 4</p><p class="ob-titulo">Pagar</p><p>Paga desde el celular y puede anular antes de confirmar.</p></div></li>
+        <li class="p-paso"><div class="ob-celu"><img src="../img/casos/metro/r4.webp" width="720" height="1560" alt="Pantalla con el mensaje Tu recarga fue exitosa y el saldo nuevo de dos mil pesos." loading="lazy"></div><div class="p-texto"><p class="ob-paso">pantalla 4 de 4</p><p class="ob-titulo">Confirmar</p><p>Le avisa que funcionó, muestra el saldo nuevo y deja el movimiento anotado.</p></div></li>
+      </ol>
+      <div class="p-control" data-controles hidden><button type="button" class="boton" data-atras>← atrás</button><button type="button" class="boton" data-sig>siguiente →</button></div>
+      <div class="p-tira" data-controles hidden><button type="button" class="p-mini" aria-label="pantalla 1: Agregar la tarjeta"><img src="../img/casos/metro/r1.webp" width="720" height="1560" alt="" loading="lazy"></button><button type="button" class="p-mini" aria-label="pantalla 2: Ver el saldo"><img src="../img/casos/metro/r2.webp" width="720" height="1560" alt="" loading="lazy"></button><button type="button" class="p-mini" aria-label="pantalla 3: Pagar"><img src="../img/casos/metro/r3.webp" width="720" height="1560" alt="" loading="lazy"></button><button type="button" class="p-mini" aria-label="pantalla 4: Confirmar"><img src="../img/casos/metro/r4.webp" width="720" height="1560" alt="" loading="lazy"></button></div>
+      <figcaption><span class="hecho">Flujo de 2023, con pantallas redibujadas en 2026.</span> <a class="ver-grande" href="../img/casos/metro/original-recargar.webp" data-alt="Flujo original de 2023 para recargar la tarjeta.">ver el original</a></figcaption>
+    </figure>
+    <figure class="cruce ancho" style="--f:3;--k:4">
+      <p class="c-titulo">con ViajaFácil</p>
+      <div class="c-pistas"><div class="c-nombres"><span style="--i:0">en el celular</span><span style="--i:1">en la estación</span><span style="--i:2">con una persona</span></div><ol class="c-plano"><svg viewBox="0 0 1000 276" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M125 46 C250 46 250 46 375 46 M375 46 C500 46 500 46 625 46 M625 46 C750 46 750 138 875 138 "/></svg><li style="--col:1;--fila:1">agrega su tarjeta</li><li style="--col:2;--fila:1">carga y paga</li><li style="--col:3;--fila:1">ve su saldo</li><li style="--col:4;--fila:2">pasa el torniquete</li></ol></div>
+      <figcaption>La propuesta supone que el saldo llega a la tarjeta sin validarla en la caja. Eso depende de la tecnología de EFE.</figcaption>
+    </figure>
+
+    <h3>lo que pasó en las pruebas</h3>
+    <p>Valoraron el mapa y poder comparar los transportes por tiempo y precio. Pidieron sumar bicicleta, auto y colectivo.</p>
+  </section>
+
+  <section class="parte" id="cambios" aria-labelledby="h-cambios">
+    <h2 id="h-cambios">qué cambié después<svg class="subraya" aria-hidden="true" viewBox="0 0 300 16" preserveAspectRatio="none" fill="none"><path d="M4 10 C60 4 140 3 200 7 C240 9 270 8 296 5" stroke="#D9653F" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></h2>
+    <p class="idea">En 2026 volví sola a la pantalla de inicio, con lo que sé hoy de accesibilidad.</p>
+    <div class="ad">
+      <figure><img src="../img/casos/metro/inicio-2023.webp" width="281" height="612" alt="Pantalla de inicio de 2023: botones celestes sin borde, con texto celeste, y una barra solo con íconos."><figcaption>2023</figcaption></figure>
+      <figure><img src="../img/casos/metro/inicio-2026.webp" width="720" height="1562" alt="Pantalla de inicio de 2026: botones con borde, ícono y flecha, y una barra con nombres."><figcaption>2026</figcaption></figure>
+    </div>
+    <dl class="cambios">
+      <div><dt>La barra de abajo dice dónde estás</dt><dd>Antes tenía solo íconos. Ahora cada pestaña tiene su nombre y una marca en la activa.</dd></div>
+      <div><dt>Los botones se ven tocables</dt><dd>Tienen borde, ícono y flecha. El contraste del texto pasó de cerca de 3,4:1 a 12,7:1.</dd></div>
+      <div><dt>Se puede consultar sin cuenta</dt><dd>La cuenta se pide solo para guardar y cargar tarjetas.</dd></div>
+    </dl>
+    <h3>lo que aprendí</h3>
+    <p>Me llamó la atención que un sistema con tantas capas de información, y con personas tan distintas, pueda llegar a una solución. La app, las pantallas y la caja se traslapan, y hay que mirarlas juntas. Desde ese semestre me interesan los sistemas públicos.</p>
+  </section>
+
+  <nav class="siguiente" aria-label="Otros casos">
+    <a href="../#proyectos">← todos los proyectos</a>
+    <a href="oaw.html">siguiente: portal de la municipalidad →</a>
+  </nav>
+</main>
+</body>
+</html>

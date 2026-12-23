@@ -1,0 +1,129 @@
+/* Piezas compartidas por los casos cortos (Metro y OAW): journey, prototipo por pantallas, cruces y nombres.
+   Usan los colores y letras de base.css. Cada caso pone su color en --c (texto) y --c-suave (fondos). */
+
+/* cuatro etapas en el riel, en vez de cinco */
+.riel li:nth-child(2) { top: 33.3%; } .riel li:nth-child(3) { top: 66.6%; } .riel li:nth-child(4) { top: 100%; }
+
+.portada img { background: var(--c-suave); }
+.hecho { color: var(--gris); }
+
+/* ---------- journey: una línea azul, naranjo donde se rompe ---------- */
+.viaje { margin-top: 40px; margin-bottom: 40px; }
+.v-tramos, .v-pasos { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.v-tramos span { grid-column: span var(--s); margin-right: 6px; padding: 0 0 6px 2px; border-bottom: 3px solid var(--c); font: 400 14px/1.3 var(--mono); color: var(--c); }
+.v-mapa { position: relative; }
+.v-linea { position: absolute; left: 0; top: 0; width: 100%; height: 230px; overflow: visible; pointer-events: none; z-index: 1; }
+.v-medio { stroke: var(--linea); stroke-width: 2; stroke-dasharray: 3 7; }
+.v-curva { fill: none; stroke: var(--azul); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.v-boton { position: relative; display: block; width: 100%; height: 100%; padding: 236px 4px 12px; border: 0; border-radius: 12px; background: none; color: var(--tinta); font: 400 14px/1.35 var(--texto); text-align: center; cursor: pointer; }
+.v-boton:hover { background: rgba(35, 51, 168, .05); }
+.v-boton[aria-pressed=true] { background: var(--c-suave); font-weight: 600; }
+.v-boton i { position: absolute; z-index: 2; left: 50%; top: calc(var(--y) * 230px); display: grid; place-items: center; width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 3px solid var(--azul); border-radius: 50%; background: #fff; color: var(--azul); font: 500 15px/1 var(--mono); transition: transform .2s; }
+.v-boton.quiebre i { border-width: 5px; border-color: var(--coral); background: #FCE9E1; color: #8F3412; }
+.v-boton[aria-pressed=true] i { transform: scale(1.2); }
+.v-ficha { margin-top: 14px; padding: 22px 26px 24px; border-radius: 14px; background: var(--c-suave); }
+.v-ficha h4 { margin: 0 0 6px; font: 400 30px/1.2 var(--mano); color: var(--azul); }
+.v-ficha .dice { margin: 0 0 18px; font: 400 20px/1.5 var(--texto); }
+.v-ficha dl { display: grid; grid-template-columns: 1fr 2fr; gap: 14px 28px; margin: 0; }
+.v-ficha dt { margin-bottom: 4px; font: 400 14px/1.3 var(--mono); color: var(--gris); }
+.v-ficha dd { margin: 0; font: 400 17px/1.5 var(--texto); }
+.v-ficha .falla dt { color: #A33F19; }
+.js .v-ficha[hidden] { display: none; }
+.viaje figcaption, .cruce figcaption, .proto figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 14px; font: 400 14px/1.5 var(--texto); color: var(--gris); }
+.v-control { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+.boton:focus-visible, .v-boton:focus-visible, .p-mini:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+
+/* ---------- cruces: por qué manos pasa un trámite ---------- */
+.cruce { margin-top: 26px; margin-bottom: 34px; }
+.c-titulo { margin: 0 0 10px !important; font: 600 18px/1.3 var(--texto) !important; }
+.c-pistas { display: grid; grid-template-columns: 130px 1fr; margin: 0; }
+.c-nombres { display: grid; grid-template-rows: repeat(var(--f), 92px); }
+.c-nombres span { display: flex; align-items: center; border-top: 1px solid var(--linea); font: 400 14px/1.3 var(--mono); color: var(--gris); }
+.c-plano { position: relative; display: grid; grid-template-columns: repeat(var(--k), minmax(0, 1fr)); grid-template-rows: repeat(var(--f), 92px); padding: 0; margin: 0; list-style: none; background: repeating-linear-gradient(var(--linea) 0 1px, transparent 1px 92px); }
+.c-plano svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.c-plano path { fill: none; stroke: var(--azul); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.c-plano li { position: relative; z-index: 1; grid-column: var(--col); grid-row: var(--fila); place-self: center; max-width: 170px; padding: 9px 13px; border: 2px solid var(--azul); border-radius: 12px; background: #fff; font: 500 15px/1.3 var(--texto); text-align: center; }
+.c-plano li.quiebre { border-color: var(--coral); background: #FCF0EA; }
+
+/* ---------- hallazgos con las notas que los sostienen ---------- */
+.lista-h { display: grid; gap: 34px; margin: 24px 0 26px; }
+.lista-h h4 { margin: 0 0 6px; font: 600 21px/1.35 var(--texto); }
+.lista-h p { margin: 0 0 12px !important; }
+.notas { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.notas li { padding: 6px 12px; border-radius: 8px; background: var(--c-suave); font: 400 15px/1.4 var(--texto); }
+
+/* ---------- arquetipo sin foto ---------- */
+.arq { margin: 26px 0 0; }
+.arq h4 { margin: 0 0 8px; font: 400 34px/1.15 var(--mano); color: var(--azul); }
+.arq .cita { margin: 0 0 18px !important; font: 400 22px/1.45 var(--texto) !important; }
+.arq dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 30px; margin: 0; }
+.arq dt { margin-bottom: 4px; font: 400 14px/1.3 var(--mono); color: var(--c); }
+.arq dd { margin: 0; font: 400 17px/1.5 var(--texto); }
+.arq-tabs.cuatro { grid-template-columns: repeat(4, 1fr); margin-top: 26px; }
+.arq-tabs.cuatro [role=tab] { justify-content: center; min-height: 52px; padding: 8px; }
+.arq-tabs.cuatro strong { font-size: 20px; }
+
+/* ---------- lo que dijeron ---------- */
+.voces { display: grid; gap: 22px; margin: 24px 0 10px; padding: 0; list-style: none; }
+.voces li { font: 400 23px/1.4 var(--texto); }
+.voces span { display: block; margin-top: 4px; font: 400 14px/1.4 var(--mono); color: var(--gris); }
+
+/* ---------- de nombres administrativos a nombres que la gente busca ---------- */
+.nombres { margin: 20px 0 14px; padding: 0; list-style: none; border-top: 1px solid var(--tinta); }
+.nombres li { display: grid; grid-template-columns: 1fr 40px 1fr; align-items: center; min-height: 62px; border-bottom: 1px solid var(--linea); font: 400 18px/1.4 var(--texto); color: var(--gris); }
+.nombres b { font: 400 27px/1.3 var(--mano); color: var(--azul); }
+.nombres .cab { min-height: 40px; font: 400 14px/1.3 var(--mono); }
+.nombres .flecha { color: var(--c); }
+.rutas { display: grid; gap: 22px; margin: 20px 0; padding: 0; list-style: none; }
+.rutas p { margin: 0 0 8px !important; }
+.rutas ol { display: flex; flex-wrap: wrap; gap: 8px 30px; margin: 0; padding: 0; list-style: none; }
+.rutas ol li { position: relative; padding: 8px 14px; border: 2px solid var(--azul); border-radius: 12px; font: 500 16px/1.3 var(--texto); }
+.rutas ol li:not(:last-child)::after { content: '→'; position: absolute; right: -25px; color: var(--azul); }
+.rutas .aqui { background: var(--c-suave); }
+
+/* ---------- prototipo: una pantalla a la vez y todas abajo ---------- */
+.proto { margin: 24px 0 34px; }
+.p-pasos { margin: 0; padding: 0; list-style: none; }
+.p-paso { display: grid; grid-template-columns: 290px 1fr; gap: 44px; align-items: center; margin-bottom: 30px; }
+.js .p-paso[hidden] { display: none; }
+.p-paso .ob-celu img { border-radius: 22px; }
+.p-tira { display: flex; gap: 12px; margin-top: 4px; }
+.p-mini { flex: 0 1 92px; min-width: 0; padding: 4px; border: 2px solid var(--linea); border-radius: 12px; background: #fff; cursor: pointer; }
+.p-mini img { display: block; width: 100%; height: auto; border-radius: 7px; }
+.p-mini[aria-pressed=true] { border-color: var(--azul); box-shadow: 0 3px 0 var(--azul); }
+.p-mini:hover { border-color: var(--azul); }
+.p-control { display: flex; gap: 10px; margin: 0 0 16px; }
+
+/* ---------- antes y después ---------- */
+.ad { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: start; margin: 30px 0 34px; }
+.ad figure { margin: 0; }
+.ad img { display: block; width: 100%; max-width: 320px; height: auto; border: 1.5px solid var(--tinta); border-radius: 22px; }
+.ad figcaption { margin-top: 10px; font: 400 15px/1.5 var(--texto); color: var(--gris); }
+.cambios { display: grid; gap: 22px; margin: 0; }
+.cambios dt { font: 600 19px/1.4 var(--texto); }
+.cambios dd { margin: 4px 0 0; font: 400 17px/1.6 var(--texto); }
+
+@media (max-width: 700px) {
+  .v-linea { height: 180px; }
+  .v-boton { height: 196px; padding: 0; }
+  .v-boton i { top: calc(var(--y) * 180px); width: 30px; height: 30px; margin: -15px 0 0 -15px; font-size: 14px; }
+  .v-boton span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .v-tramos span { font-size: 13px; }
+  .v-ficha { padding: 18px; }
+  .v-ficha dl, .arq dl { grid-template-columns: 1fr; }
+  .c-pistas { grid-template-columns: 1fr; }
+  .c-nombres { position: relative; height: 0; display: block; z-index: 2; }
+  .c-nombres span { position: absolute; left: 0; top: calc(var(--i) * 92px + 5px); border: 0; font-size: 13px; background: #fff; padding: 2px 6px 2px 0; }
+  .c-plano li { max-width: 98%; margin-top: 16px; padding: 6px 5px; font-size: 13px; hyphens: auto; }
+  .arq-tabs.cuatro { grid-template-columns: 1fr 1fr; }
+  .voces li { font-size: 20px; }
+  .nombres li { grid-template-columns: 1fr 26px 1.1fr; font-size: 15px; column-gap: 6px; }
+  .nombres b { font-size: 21px; }
+  .p-paso { grid-template-columns: 1fr; gap: 18px; justify-items: center; }
+  .p-paso .p-texto { width: 100%; }
+  .p-tira { gap: 6px; }
+  .p-mini { padding: 2px; border-radius: 8px; }
+  .ad { gap: 14px; }
+  .ad img { border-radius: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .v-boton i { transition: none; } }
